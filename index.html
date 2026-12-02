@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Scientific Calculator Online | Casio fx-991ES Style with Steps - Calcbucket</title>
+  <meta name="description" content="Free online scientific calculator with double-precision decimal arithmetic, Casio fx-991ES PLUS layout, step-by-step math solver, fractions, trigonometry, and keyboard shortcuts.">
+  <meta name="keywords" content="scientific calculator, scientific calculator online, casio scientific calculator online, casio fx-991es plus online, free online scientific calculator, math calculator with steps, fraction calculator">
+  <link rel="canonical" href="https://calcbucket.com/">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://calcbucket.com/">
+  <meta property="og:title" content="Scientific Calculator Online | Casio fx-991ES Style - Calcbucket">
+  <meta property="og:description" content="Calculate with precision. Dual-mode Modern Minimalist and Casio fx-991ES scientific calculator with free step-by-step explanations.">
+  <meta property="og:site_name" content="Calcbucket">
+
+  <!-- PWA & Theme -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d1117">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/katex.min.css">
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Structured Data: SoftwareApplication & WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calcbucket Scientific Calculator",
+    "url": "https://calcbucket.com/",
+    "description": "High-precision scientific calculator with Casio fx-991ES PLUS emulation, fractions, step-by-step solutions, and keyboard shortcuts.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Arbitrary decimal precision (Decimal.js)",
+      "Casio fx-991ES PLUS keypad emulation",
+      "Free step-by-step math derivations with KaTeX",
+      "Physical keyboard and numpad support",
+      "Offline PWA functionality",
+      "Export to PDF, CSV, and LaTeX"
+    ]
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I switch between Degrees and Radians?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Click the 'DEG/RAD' toggle button in the top control bar or on the calculator display. In DEG mode, angles are evaluated in degrees (e.g. sin(30) = 0.5); in RAD mode, angles are evaluated in radians (e.g. sin(π/2) = 1)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use my physical desktop keyboard?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! Calcbucket supports full keyboard navigation. Use your numeric keypad for numbers and basic operators (+, -, *, /). Press Enter for '=', Backspace for 'DEL', Escape for 'AC', and hotkeys like 's' for sine, 'c' for cosine, 't' for tangent, and 'p' for π."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this scientific calculator free with step-by-step solutions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, 100% free with no sign-up or paywall. Every calculation generates a step-by-step breakdown using PEMDAS order of operations and LaTeX mathematical rendering."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the Casio fx-991ES PLUS mode work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Click the 'Casio fx-991ES' button in the toolbar. The interface transforms into the authentic hardware skin with golden SHIFT, purple ALPHA, orange AC/DEL keys, and natural textbook display."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="/" class="logo-brand">
+        <span>🧮 Calcbucket</span>
+        <span class="logo-badge">Pro</span>
+      </a>
+      <div class="nav-actions">
+        <button id="btn-skin-toggle" class="tool-btn" title="Toggle Casio fx-991ES skin">
+          <span>Modern Minimal</span>
+        </button>
+        <button id="btn-theme-toggle" class="tool-btn" title="Toggle Dark/Light theme">🌙</button>
+        <button id="btn-sound-toggle" class="tool-btn" title="Toggle mechanical key click sound">🔊</button>
+        <button id="btn-share" class="tool-btn" title="Share calculation URL">🔗 Share</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Calculator Layout -->
+  <main class="main-layout">
+    
+    <!-- Left Column: The Interactive Calculator -->
+    <section class="calc-section">
+      <div id="calculator-wrapper" class="calc-wrapper" data-skin="modern">
+        
+        <!-- LCD / OLED Display -->
+        <div class="calc-display">
+          <div class="display-indicators">
+            <span id="display-mode-badge" class="badge-mode">DEG</span>
+            <span id="display-shift-badge" class="badge-shift" style="opacity: 0;">SHIFT</span>
+            <span id="display-alpha-badge" class="badge-alpha" style="opacity: 0;">ALPHA</span>
+            <span style="margin-left: auto; font-size: 0.65rem; color: var(--text-muted);">Calcbucket Precision-32</span>
+          </div>
+          <div id="display-expr" class="display-expr-row">0</div>
+          <div id="display-result" class="display-result-row"></div>
+        </div>
+
+        <!-- Mode Controls Bar -->
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+          <button id="btn-angle-toggle" class="tool-btn" style="flex: 1; font-weight: 700;">DEG</button>
+          <button id="btn-shift" class="tool-btn btn-shift-key" style="flex: 1; font-weight: 700;">SHIFT</button>
+          <button id="btn-alpha" class="tool-btn btn-alpha-key" style="flex: 1; font-weight: 700;">ALPHA</button>
+          <button id="btn-del" class="tool-btn btn-del-key" style="flex: 1; font-weight: 700;">DEL</button>
+          <button id="btn-ac" class="tool-btn btn-ac-key btn-clear" style="flex: 1; font-weight: 700;">AC</button>
+        </div>
+
+        <!-- Scientific Function Keypad Grid (5 Columns) -->
+        <div class="keypad-grid">
+          <!-- Row 1: Advanced Scientific -->
+          <button class="calc-btn btn-fn" data-val="sin(" data-shift-val="asin(">
+            <span>sin</span>
+            <span class="sub-label">sin⁻¹</span>
+          </button>
+          <button class="calc-btn btn-fn" data-val="cos(" data-shift-val="acos(">
+            <span>cos</span>
+            <span class="sub-label">cos⁻¹</span>
+          </button>
+          <button class="calc-btn btn-fn" data-val="tan(" data-shift-val="atan(">
+            <span>tan</span>
+            <span class="sub-label">tan⁻¹</span>
+          </button>
+          <button class="calc-btn btn-fn" data-val="ln(" data-shift-val="exp(">
+            <span>ln</span>
+            <span class="sub-label">eˣ</span>
+          </button>
+          <button class="calc-btn btn-fn" data-val="log(" data-shift-val="10^(">
+            <span>log</span>
+            <span class="sub-label">10ˣ</span>
+          </button>
+
+          <!-- Row 2: Powers, Roots & Fractions -->
+          <button class="calc-btn btn-fn" data-val="^2" data-shift-val="^3">
+            <span>x²</span>
+            <span class="sub-label">x³</span>
+          </button>
+          <button class="calc-btn btn-fn" data-val="^" data-shift-val="^(1/">
+            <span>xʸ</span>
+            <span class="sub-label">ʸ√x</span>
+          </button>
+          <button class="calc-btn btn-fn" data-val="sqrt(" data-shift-val="cbrt(">
+            <span>√</span>
+            <span class="sub-label">∛</span>
+          </button>
+          <button class="calc-btn btn-fn" data-val="(">
+            <span>(</span>
+          </button>
+          <button class="calc-btn btn-fn" data-val=")">
+            <span>)</span>
+          </button>
+
+          <!-- Row 3: Constants & Combinatorics -->
+          <button class="calc-btn btn-fn" data-val="π">
+            <span>π</span>
+            <span class="sub-label">3.1415</span>
+          </button>
+          <button class="calc-btn btn-fn" data-val="e">
+            <span>e</span>
+            <span class="sub-label">2.7182</span>
+          </button>
+          <button class="calc-btn btn-fn" data-val="!" data-shift-val="%">
+            <span>x!</span>
+            <span class="sub-label">%</span>
+          </button>
+          <button class="calc-btn btn-fn" data-val="nPr" data-shift-val="nCr">
+            <span>nPr</span>
+            <span class="sub-label">nCr</span>
+          </button>
+          <button class="calc-btn btn-fn" data-val="%">
+            <span>mod</span>
+            <span class="sub-label">%</span>
+          </button>
+
+          <!-- Row 4: Numpad 7-9, Operators -->
+          <button class="calc-btn btn-num" data-val="7">7</button>
+          <button class="calc-btn btn-num" data-val="8">8</button>
+          <button class="calc-btn btn-num" data-val="9">9</button>
+          <button class="calc-btn btn-op" data-val="÷">÷</button>
+          <button class="calc-btn btn-op" data-val="×">×</button>
+
+          <!-- Row 5: Numpad 4-6, Operators -->
+          <button class="calc-btn btn-num" data-val="4">4</button>
+          <button class="calc-btn btn-num" data-val="5">5</button>
+          <button class="calc-btn btn-num" data-val="6">6</button>
+          <button class="calc-btn btn-op" data-val="-">−</button>
+          <button class="calc-btn btn-op" data-val="+">+</button>
+
+          <!-- Row 6: Numpad 1-3, Ans, Equals -->
+          <button class="calc-btn btn-num" data-val="1">1</button>
+          <button class="calc-btn btn-num" data-val="2">2</button>
+          <button class="calc-btn btn-num" data-val="3">3</button>
+          <button class="calc-btn btn-fn" data-val="Ans">
+            <span>Ans</span>
+            <span class="sub-label">History</span>
+          </button>
+          <button id="btn-equals" class="calc-btn btn-equals" style="grid-row: span 2; min-height: 98px;">=</button>
+
+          <!-- Row 7: Numpad 0, Dot, EE -->
+          <button class="calc-btn btn-num" data-val="0" style="grid-column: span 2;">0</button>
+          <button class="calc-btn btn-num" data-val=".">.</button>
+          <button class="calc-btn btn-fn" data-val="*10^(">
+            <span>×10ˣ</span>
+            <span class="sub-label">EXP</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Right Column: Step-by-Step Solver & History -->
+    <aside class="side-panel">
+      
+      <!-- Step-by-Step Solutions Card -->
+      <div id="steps-card" class="panel-card steps-card hidden">
+        <div class="panel-title">
+          <span>📝 Step-by-Step Solution</span>
+          <div style="display: flex; gap: 0.35rem;">
+            <button id="btn-copy-latex" class="tool-btn text-xs">Copy LaTeX</button>
+            <button id="btn-copy-md" class="tool-btn text-xs">Copy MD</button>
+            <button id="btn-print-pdf" class="tool-btn text-xs">🖨️ PDF</button>
+          </div>
+        </div>
+        <div id="steps-content" class="steps-wrapper">
+          <!-- Dynamically populated with KaTeX steps -->
+        </div>
+      </div>
+
+      <!-- Calculation History Card -->
+      <div class="panel-card">
+        <div class="panel-title">
+          <span>🕒 Calculation History</span>
+          <div style="display: flex; gap: 0.35rem;">
+            <button id="btn-export-csv" class="tool-btn text-xs" title="Export History as CSV">📥 CSV</button>
+            <button id="btn-clear-history" class="tool-btn text-xs" title="Clear History">Clear</button>
+          </div>
+        </div>
+        <div id="history-list" class="history-list" style="max-height: 220px; overflow-y: auto;">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- Educational & SEO Content Section Below the Fold -->
+  <section class="content-section">
+    
+    <!-- Section 1: How to Use & Keyboard Shortcuts -->
+    <article class="prose-block">
+      <h2>How to Use the Calcbucket Scientific Calculator</h2>
+      <p>
+        The <strong>Calcbucket Scientific Calculator</strong> is an engineering-grade online tool designed for high school students, college STEM majors, engineers, and researchers. It features arbitrary 32-digit decimal precision, zero-friction desktop keyboard support, an authentic <strong>Casio fx-991ES PLUS</strong> emulation skin, and free step-by-step mathematical solutions.
+      </p>
+
+      <h3>Desktop Keyboard Shortcuts Reference</h3>
+      <table class="shortcuts-table">
+        <thead>
+          <tr>
+            <th>Key on Keyboard</th>
+            <th>Calculator Action</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>0</code> – <code>9</code></td>
+            <td>Input digits</td>
+            <td>Press <code>7</code> to input 7</td>
+          </tr>
+          <tr>
+            <td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></td>
+            <td>Basic arithmetic operators</td>
+            <td>Press <code>*</code> for multiplication (×)</td>
+          </tr>
+          <tr>
+            <td><code>Enter</code> or <code>=</code></td>
+            <td>Execute calculation</td>
+            <td>Evaluates expression</td>
+          </tr>
+          <tr>
+            <td><code>Backspace</code></td>
+            <td>Delete last character (DEL)</td>
+            <td>Removes preceding digit or function</td>
+          </tr>
+          <tr>
+            <td><code>Escape</code> or <code>c</code></td>
+            <td>All Clear (AC)</td>
+            <td>Resets display to zero</td>
+          </tr>
+          <tr>
+            <td><code>s</code> / <code>c</code> / <code>t</code></td>
+            <td>Trigonometric functions</td>
+            <td>Type <code>s</code> for <code>sin(</code></td>
+          </tr>
+          <tr>
+            <td><code>l</code></td>
+            <td>Natural logarithm</td>
+            <td>Type <code>l</code> for <code>ln(</code></td>
+          </tr>
+          <tr>
+            <td><code>p</code></td>
+            <td>Pi constant (π)</td>
+            <td>Inserts 3.14159...</td>
+          </tr>
+          <tr>
+            <td><code>r</code></td>
+            <td>Square root (√)</td>
+            <td>Inserts <code>sqrt(</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- Section 2: Mathematical Capabilities & Formulas -->
+    <article class="prose-block">
+      <h2>Mathematical Functions & Scientific Capabilities</h2>
+      <p>
+        Standard browser calculators often rely on JavaScript's native binary floating-point numbers, leading to errors like <code>0.1 + 0.2 = 0.30000000000000004</code>. Calcbucket solves this by integrating high-precision decimal arithmetic via Decimal.js.
+      </p>
+      
+      <h3>Key Formula Implementations</h3>
+      <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+        <li><strong>Trigonometry:</strong> Supports standard ($\sin, \cos, \tan$) and hyperbolic ($\sinh, \cosh, \tanh$) functions in both Degree ($360^\circ$) and Radian ($2\pi$) modes.</li>
+        <li><strong>Combinatorics:</strong> Computes permutations ($nPr = \frac{n!}{(n-r)!}$) and combinations ($nCr = \frac{n!}{r!(n-r)!}$) for probability and statistics.</li>
+        <li><strong>Exact Radicals:</strong> Automatically identifies exact simplified radicals like $\sqrt{8} = 2\sqrt{2}$ and rational fractions like $0.75 = \frac{3}{4}$.</li>
+        <li><strong>Logarithmic & Exponential:</strong> Base-$e$ natural log ($\ln x$), common base-10 log ($\log_{10} x$), and arbitrary power roots ($\sqrt[y]{x}$).</li>
+      </ul>
+    </article>
+
+    <!-- Section 3: Frequently Asked Questions (FAQ) -->
+    <article class="prose-block">
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      
+      <h3>Why does tan(90°) give a Math Error?</h3>
+      <p>
+        In degree mode, $\tan(90^\circ) = \frac{\sin(90^\circ)}{\cos(90^\circ)} = \frac{1}{0}$. Division by zero is mathematically undefined, so the calculator correctly outputs a Math Error.
+      </p>
+
+      <h3>How do I switch to Casio fx-991ES PLUS style?</h3>
+      <p>
+        Click the <strong>"Modern Minimal"</strong> button in the top navigation bar to toggle into the authentic <strong>Casio fx-991ES PLUS</strong> skin, complete with gold SHIFT keys, purple ALPHA keys, and natural textbook LCD rendering.
+      </p>
+
+      <h3>Can I save or share my calculation?</h3>
+      <p>
+        Yes! Click the <strong>🔗 Share</strong> button in the top right. Calcbucket serializes your active expression into the URL query parameters (e.g. <code>calcbucket.com/?calc=sin(45)+sqrt(16)</code>), allowing you to send the link to teachers, students, or colleagues.
+      </p>
+    </article>
+
+    <!-- Section 4: Related Calculators Cluster (Programmatic Internal Silo) -->
+    <article class="prose-block">
+      <h2>Explore More Free Calculators on Calcbucket</h2>
+      <div class="cluster-grid">
+        <a href="#fraction-calculator" class="cluster-card">
+          <strong>➗ Fraction Calculator</strong>
+          <p class="text-xs text-slate-400 mt-1">Add, subtract, multiply, and reduce mixed fractions.</p>
+        </a>
+        <a href="#quadratic-formula" class="cluster-card">
+          <strong>📐 Quadratic Formula Solver</strong>
+          <p class="text-xs text-slate-400 mt-1">Find real and complex roots with step-by-step discriminant.</p>
+        </a>
+        <a href="#matrix-calculator" class="cluster-card">
+          <strong>🔢 Matrix Calculator</strong>
+          <p class="text-xs text-slate-400 mt-1">Determinants, inverses, Gaussian elimination, and multiplication.</p>
+        </a>
+        <a href="#standard-deviation" class="cluster-card">
+          <strong>📊 Standard Deviation Calculator</strong>
+          <p class="text-xs text-slate-400 mt-1">Calculate sample and population variance and mean.</p>
+        </a>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Site Footer -->
+  <footer style="border-top: 1px solid var(--border-color); padding: 2rem 1rem; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+    <p>© 2026 Calcbucket.com — The Next-Generation Free Scientific Calculator Portal. All rights reserved.</p>
+    <p style="margin-top: 0.5rem;">Built for precision, accessibility, and students worldwide.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/vendor/decimal.min.js"></script>
+  <script src="js/vendor/katex.min.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/steps.js"></script>
+  <script src="js/ui.js"></script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

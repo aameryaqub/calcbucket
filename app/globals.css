@@ -1,0 +1,58 @@
+@import 'katex/dist/katex.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-brand-primary: #102a43;
+  --color-surface-bg: #f7f9ff;
+  --color-surface-container: #ffffff;
+  --color-surface-container-low: #edf4ff;
+  --color-surface-dim: #c1ddfb;
+  --color-text-primary: #102a43;
+  --color-text-secondary: #486581;
+  --color-accent-blue: #1674d1;
+  --color-accent-blue-hover: #005fb0;
+  --color-error-base: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-success-base: #16a085;
+  --color-success-container: #d2f8d2;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #f7f9ff;
+    color: #001d32;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* Focus rings WCAG 2.1 AA */
+  *:focus-visible {
+    outline: 2px solid #1674d1;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom scrollbars for math wells */
+::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #edf4ff;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1ddfb;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #74777e;
+}

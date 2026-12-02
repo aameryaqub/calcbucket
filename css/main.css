@@ -1,0 +1,526 @@
+/**
+ * Calcbucket.com - Master Stylesheet
+ * Responsive, zero-layout-shift UI featuring Modern Minimalist & Casio fx-991ES PLUS skins.
+ */
+
+:root {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+
+  /* Theme Defaults (Dark Mode) */
+  --bg-body: #0d1117;
+  --bg-card: #161b22;
+  --bg-card-secondary: #21262d;
+  --border-color: #30363d;
+  --text-main: #f0f6fc;
+  --text-muted: #8b949e;
+  --accent: #10b981;
+  --accent-glow: rgba(16, 185, 129, 0.2);
+
+  /* Modern Keypad Defaults */
+  --key-num-bg: #21262d;
+  --key-num-hover: #30363d;
+  --key-num-text: #f0f6fc;
+  --key-op-bg: #1f293d;
+  --key-op-hover: #29354f;
+  --key-op-text: #38bdf8;
+  --key-fn-bg: #1b2028;
+  --key-fn-hover: #262d38;
+  --key-fn-text: #cbd5e1;
+  --key-eq-bg: #059669;
+  --key-eq-hover: #10b981;
+  --key-eq-text: #ffffff;
+  --key-clear-bg: #991b1b;
+  --key-clear-hover: #b91c1c;
+
+  /* Display */
+  --display-bg: #090d13;
+  --display-text-expr: #94a3b8;
+  --display-text-res: #34d399;
+}
+
+[data-theme="light"] {
+  --bg-body: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-card-secondary: #f1f5f9;
+  --border-color: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --accent: #059669;
+  --accent-glow: rgba(5, 150, 105, 0.15);
+
+  --key-num-bg: #f8fafc;
+  --key-num-hover: #e2e8f0;
+  --key-num-text: #1e293b;
+  --key-op-bg: #e0f2fe;
+  --key-op-hover: #bae6fd;
+  --key-op-text: #0284c7;
+  --key-fn-bg: #f1f5f9;
+  --key-fn-hover: #e2e8f0;
+  --key-fn-text: #475569;
+  --key-eq-bg: #059669;
+  --key-eq-hover: #047857;
+  --key-eq-text: #ffffff;
+  --key-clear-bg: #fee2e2;
+  --key-clear-hover: #fecaca;
+
+  --display-bg: #f1f5f9;
+  --display-text-expr: #64748b;
+  --display-text-res: #059669;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* App Header & Navbar */
+.site-header {
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(8px);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.logo-badge {
+  background: linear-gradient(135deg, #10b981, #0284c7);
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tool-btn {
+  background: var(--bg-card-secondary);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.tool-btn:hover {
+  border-color: var(--accent);
+}
+
+/* Main Grid Layout */
+.main-layout {
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .main-layout {
+    grid-template-columns: 640px 1fr;
+    align-items: start;
+  }
+}
+
+/* Calculator Wrapper */
+.calc-wrapper {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  transition: all 0.25s ease;
+}
+
+/* Display Unit */
+.calc-display {
+  background-color: var(--display-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1rem;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.display-indicators {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.badge-mode {
+  background: rgba(14, 165, 233, 0.2);
+  color: #38bdf8;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.badge-shift {
+  background: rgba(234, 179, 8, 0.25);
+  color: #eab308;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  transition: opacity 0.15s ease;
+}
+
+.badge-alpha {
+  background: rgba(168, 85, 247, 0.25);
+  color: #c084fc;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  transition: opacity 0.15s ease;
+}
+
+.display-expr-row {
+  color: var(--display-text-expr);
+  font-size: 1.15rem;
+  text-align: right;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  min-height: 1.75rem;
+}
+
+.display-expr-row::-webkit-scrollbar {
+  display: none;
+}
+
+.display-result-row {
+  color: var(--display-text-res);
+  font-size: 1.85rem;
+  font-weight: 700;
+  text-align: right;
+  overflow-x: auto;
+  white-space: nowrap;
+  min-height: 2.25rem;
+}
+
+/* Keypad Grids */
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+.calc-btn {
+  min-height: 46px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--key-num-bg);
+  color: var(--key-num-text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: transform 0.05s ease, background-color 0.1s ease;
+  position: relative;
+}
+
+.calc-btn:active {
+  transform: scale(0.96);
+}
+
+.calc-btn .sub-label {
+  font-size: 0.65rem;
+  line-height: 1;
+  margin-top: 1px;
+  opacity: 0.65;
+}
+
+/* Key Colors */
+.btn-fn {
+  background-color: var(--key-fn-bg);
+  color: var(--key-fn-text);
+  font-size: 0.85rem;
+}
+.btn-fn:hover { background-color: var(--key-fn-hover); }
+
+.btn-op {
+  background-color: var(--key-op-bg);
+  color: var(--key-op-text);
+  font-size: 1.1rem;
+}
+.btn-op:hover { background-color: var(--key-op-hover); }
+
+.btn-num {
+  background-color: var(--key-num-bg);
+  color: var(--key-num-text);
+}
+.btn-num:hover { background-color: var(--key-num-hover); }
+
+.btn-equals {
+  background-color: var(--key-eq-bg);
+  color: var(--key-eq-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.btn-equals:hover { background-color: var(--key-eq-hover); }
+
+.btn-clear {
+  background-color: var(--key-clear-bg);
+  color: #f87171;
+}
+
+/* ========================================= */
+/* CASIO FX-991ES PLUS AUTHENTIC SKIN STYLES  */
+/* ========================================= */
+[data-skin="casio"] {
+  background: linear-gradient(180deg, #2a2d34 0%, #1c1e22 100%) !important;
+  border: 2px solid #4a505c !important;
+  border-radius: 24px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 2px 3px rgba(255, 255, 255, 0.15) !important;
+  padding: 1.5rem !important;
+  color: #e2e8f0;
+}
+
+[data-skin="casio"] .calc-display {
+  background-color: #7b8c74 !important;
+  border: 4px solid #111317 !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6) !important;
+  color: #1a2216 !important;
+}
+
+[data-skin="casio"] .display-indicators {
+  color: #2b3a24 !important;
+}
+
+[data-skin="casio"] .badge-mode {
+  background: transparent !important;
+  color: #1a2216 !important;
+  font-weight: 800;
+}
+
+[data-skin="casio"] .display-expr-row {
+  color: #182414 !important;
+  font-weight: 700;
+}
+
+[data-skin="casio"] .display-result-row {
+  color: #111a0e !important;
+  font-weight: 800;
+}
+
+/* Casio Keypad Specifics */
+[data-skin="casio"] .calc-btn {
+  border-radius: 6px !important;
+  border: 1px solid #18191d !important;
+  box-shadow: 0 3px 0 #111317, 0 4px 6px rgba(0, 0, 0, 0.3) !important;
+  background-color: #3e424c;
+  color: #f1f5f9;
+}
+
+[data-skin="casio"] .btn-shift-key {
+  background-color: #b45309 !important; /* Gold / Amber SHIFT */
+  color: #fef3c7 !important;
+}
+
+[data-skin="casio"] .btn-alpha-key {
+  background-color: #7e22ce !important; /* Purple ALPHA */
+  color: #f3e8ff !important;
+}
+
+[data-skin="casio"] .btn-ac-key,
+[data-skin="casio"] .btn-del-key {
+  background-color: #ea580c !important; /* Casio Orange */
+  color: #ffffff !important;
+}
+
+[data-skin="casio"] .btn-fn {
+  background-color: #2b303c !important;
+  color: #93c5fd !important;
+}
+
+/* Sidebar & Utility Panels */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.panel-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.panel-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+/* Step-by-Step Styling */
+.steps-wrapper {
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+.step-item {
+  background: var(--bg-card-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+/* SEO Content Sections Below the Fold */
+.content-section {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+.prose-block {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.prose-block h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+}
+
+.prose-block h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.5rem 0;
+  color: #38bdf8;
+}
+
+.prose-block p, .prose-block li {
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.shortcuts-table th, .shortcuts-table td {
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.shortcuts-table th {
+  background-color: var(--bg-card-secondary);
+  color: var(--text-main);
+}
+
+.cluster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.cluster-card {
+  background: var(--bg-card-secondary);
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-main);
+  transition: border-color 0.15s ease;
+}
+
+.cluster-card:hover {
+  border-color: var(--accent);
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .site-header, .calc-wrapper, .tool-btn, .cluster-grid {
+    display: none !important;
+  }
+  .steps-card, .prose-block {
+    border: none !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+  }
+  .step-item {
+    border: 1px solid #cccccc !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
