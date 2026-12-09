@@ -28,6 +28,8 @@ jobs:
 
       - name: Build static export (48 pages + PHP API + .htaccess)
         run: npm run build:static
+        env:
+    NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
 
       - name: Run SEO & route verification gate
         run: node scripts/check.mjs
