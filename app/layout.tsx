@@ -37,11 +37,29 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
 };
-
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID; 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${manrope.variable} ${hanken.variable}`}>
       <body className="bg-surface font-sans text-on-surface antialiased">
+        {GA_ID && (
+  <>
+    <Script
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+      strategy="afterInteractive"
+    />
+    <Script id="google-analytics" strategy="afterInteractive">
+      {`
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){window.dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', '${GA_ID}');
+      `}
+    </Script>
+  </>
+)}
+
         <Navbar />
         <main id="main-content" className="min-h-screen pb-16 md:pb-0">
           {children}
