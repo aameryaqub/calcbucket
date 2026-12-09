@@ -5,7 +5,7 @@ import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import MobileTabBar from '@/components/layout/MobileTabBar';
-
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const manrope = Manrope({
   subsets: ['latin'],
   variable: '--font-manrope',
