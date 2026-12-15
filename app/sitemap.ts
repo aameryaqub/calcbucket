@@ -46,5 +46,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   });
 
+  // Add converter sub-routes explicitly (they use dynamic routes)
+  const converterCategories = ['length', 'area', 'volume', 'mass', 'temperature', 'speed'];
+  const converterRoutes = converterCategories.map(cat => {
+    const slug = `/converters/${cat}`;
+    const cleanUrl = `${baseUrl}${slug}`;
+    return {
+      url: cleanUrl,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    };
+  });
+
+  converterRoutes.forEach(entry => {
+    const existing = urlMap.get(entry.url);
+    if (!existing || (entry.priority ?? 0) > (existing.priority ?? 0)) {
+      urlMap.set(entry.url, entry);
+    }
+  });
+
   return Array.from(urlMap.values());
 }
