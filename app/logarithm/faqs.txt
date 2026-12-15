@@ -1,0 +1,5 @@
+faqs={[
+     { q: "What is the natural logarithm (ln)?", a: "ln(x) is the logarithm with base e (Euler\'s number, —2 2.71828). It answers: \"To what power must e be raised to get x?\" Leave the base field blank to compute ln." },
+    { q: "Why is log(0) or log(negative undefined?", a: "No real power of a positive base equals 0 or a negative number. The function is only defined for x > 0." },
+    { q: "How do I compute log with base 5?", a: "Type 5 in the base field. For log\'MH125): enter value 125, base 5 ♚ result = 3 (since 5\u00b3 = 125)." },
+    ]}

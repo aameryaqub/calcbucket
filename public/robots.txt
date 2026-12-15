@@ -1,0 +1,15 @@
+# robots.txt for CalcBucket
+# All public pages are allowed for crawling
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://calcbucket.com/sitemap.xml
+
+# Disallow private/admin paths (none currently, but good practice)
+Disallow: /api/
+Disallow: /_next/
+Disallow: /assets/
+Disallow: /sw.js
+Disallow: /manifest.json

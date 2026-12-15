@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trigonometry Calculator | Sin, Cos, Tan, Inverse & Triangle Solver - Calcbucket</title>
+  <meta name="description" content="Free online trigonometry calculator with sin, cos, tan, csc, sec, cot, inverse functions, DEG/RAD modes, right triangle solver, and step-by-step solutions. 32-digit precision.">
+  <meta name="keywords" content="trigonometry calculator, sin cos tan calculator, inverse trigonometry, right triangle solver, arcsin arccos arctan, csc sec cot, degrees radians">
+  <link rel="canonical" href="https://calcbucket.com/trigonometry">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://calcbucket.com/trigonometry">
+  <meta property="og:title" content="Trigonometry Calculator | Sin, Cos, Tan, Inverse & Triangle Solver - Calcbucket">
+  <meta property="og:description" content="Calculate trigonometric functions with step-by-step derivations. Supports sin, cos, tan, csc, sec, cot, inverse functions, and right triangle solving. DEG/RAD modes.">
+  <meta property="og:image" content="https://calcbucket.com/og-trigonometry.png">
+  <meta property="og:site_name" content="Calcbucket">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Trigonometry Calculator | Sin, Cos, Tan, Inverse & Triangle Solver - Calcbucket">
+  <meta name="twitter:description" content="Free trigonometry calculator with step-by-step solutions, right triangle solver, and 32-digit precision.">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="stylesheet" href="css/katex.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Structured Data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calcbucket Trigonometry Calculator",
+    "url": "https://calcbucket.com/trigonometry",
+    "description": "Trigonometry calculator with sin, cos, tan, csc, sec, cot, inverse functions, right triangle solver, and step-by-step derivations.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Trigonometric functions: sin, cos, tan, csc, sec, cot",
+      "Inverse functions: asin, acos, atan, acsc, asec, acot",
+      "DEG/RAD/GRAD angle modes",
+      "Right triangle solver (SSS, SAS, ASA, AAS)",
+      "Unit circle reference & angle converter",
+      "Step-by-step derivations with KaTeX",
+      "Arbitrary precision (32+ digits)"
+    ]
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate csc, sec, and cot?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The calculator provides dedicated buttons for cosecant (csc = 1/sin), secant (sec = 1/cos), and cotangent (cot = 1/tan). You can also type csc(, sec(, or cot( directly using keyboard."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I solve right triangles with this calculator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! Use the Right Triangle Solver panel. Enter any two known values (sides or angles), and it will solve for all missing sides, angles, area, and perimeter using Law of Sines and Law of Cosines with step-by-step work shown."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between DEG, RAD, and GRAD modes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DEG = Degrees (360° circle), RAD = Radians (2π circle), GRAD = Gradians (400^g circle). The angle mode affects all trigonometric function inputs and outputs. Switch using the DEG/RAD/GRAD button or press 'd' on keyboard."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How accurate are the inverse trigonometric functions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All calculations use 32-digit decimal precision via Decimal.js. Inverse functions return principal values: asin ∈ [-90°, 90°], acos ∈ [0°, 180°], atan ∈ (-90°, 90°). Domain errors (e.g., asin(2)) are caught and reported clearly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I share my trigonometry calculation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! Click the 🔗 Share button. The URL will include your expression or triangle parameters (e.g., calcbucket.com/trigonometry?calc=sin(45)&mode=DEG), allowing exact reproduction."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="/" class="logo-brand"><span>🧮 Calcbucket</span><span class="logo-badge">Trigonometry</span></a>
+      <div class="nav-actions">
+        <button id="btn-theme-toggle" class="tool-btn" title="Toggle Dark/Light theme" aria-label="Toggle theme">🌙</button>
+        <button id="btn-sound-toggle" class="tool-btn" title="Toggle mechanical key click sound" aria-label="Toggle sound">🔊</button>
+        <button id="btn-share" class="tool-btn" title="Share calculation URL" aria-label="Share calculation">🔗 Share</button>
+      </div>
+    </div>
+  </header>
+  <main class="main-layout">
+    <section class="calc-section">
+      <div id="calculator-wrapper" class="calc-wrapper" data-skin="modern">
+        <div class="calc-display">
+          <div class="display-indicators">
+            <span id="display-mode-badge" class="badge-mode">DEG</span>
+            <span id="display-shift-badge" class="badge-shift" style="opacity: 0;">SHIFT</span>
+            <span id="display-alpha-badge" class="badge-alpha" style="opacity: 0;">ALPHA</span>
+            <span style="margin-left: auto; font-size: 0.65rem; color: var(--text-muted);">Calcbucket Precision-32</span>
+          </div>
+          <div id="display-expr" class="display-expr-row" aria-live="polite">0</div>
+          <div id="display-result" class="display-result-row" aria-live="polite"></div>
+        </div>
+        <div class="mode-controls" style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+          <button id="btn-angle-toggle" class="tool-btn" style="flex: 1; font-weight: 700;" aria-label="Toggle angle mode (DEG/RAD/GRAD)">DEG</button>
+          <button id="btn-shift" class="tool-btn btn-shift-key" style="flex: 1; font-weight: 700;" aria-label="Shift modifier">SHIFT</button>
+          <button id="btn-alpha" class="tool-btn btn-alpha-key" style="flex: 1; font-weight: 700;" aria-label="Alpha modifier">ALPHA</button>
+          <button id="btn-del" class="tool-btn btn-del-key" style="flex: 1; font-weight: 700;" aria-label="Delete last character">DEL</button>
+          <button id="btn-ac" class="tool-btn btn-ac-key btn-clear" style="flex: 1; font-weight: 700;" aria-label="All clear">AC</button>
+        </div>
+        <div class="keypad-grid" role="grid" aria-label="Trigonometry calculator keypad">
+          <button class="calc-btn btn-fn" data-val="sin(" data-shift-val="asin(" role="gridcell"><span>sin</span><span class="sub-label">sin⁻¹</span></button>
+          <button class="calc-btn btn-fn" data-val="cos(" data-shift-val="acos(" role="gridcell"><span>cos</span><span class="sub-label">cos⁻¹</span></button>
+          <button class="calc-btn btn-fn" data-val="tan(" data-shift-val="atan(" role="gridcell"><span>tan</span><span class="sub-label">tan⁻¹</span></button>
+          <button class="calc-btn btn-fn" data-val="csc(" data-shift-val="acsc(" role="gridcell"><span>csc</span><span class="sub-label">csc⁻¹</span></button>
+          <button class="calc-btn btn-fn" data-val="sec(" data-shift-val="asec(" role="gridcell"><span>sec</span><span class="sub-label">sec⁻¹</span></button>
+          <button class="calc-btn btn-fn" data-val="cot(" data-shift-val="acot(" role="gridcell"><span>cot</span><span class="sub-label">cot⁻¹</span></button>
+          <button class="calc-btn btn-fn" data-val="sinh(" data-shift-val="asinh(" role="gridcell"><span>sinh</span><span class="sub-label">sinh⁻¹</span></button>
+          <button class="calc-btn btn-fn" data-val="cosh(" data-shift-val="acosh(" role="gridcell"><span>cosh</span><span class="sub-label">cosh⁻¹</span></button>
+          <button class="calc-btn btn-fn" data-val="tanh(" data-shift-val="atanh(" role="gridcell"><span>tanh</span><span class="sub-label">tanh⁻¹</span></button>
+          <button class="calc-btn btn-fn" data-val="π" role="gridcell"><span>π</span><span class="sub-label">3.14159</span></button>
+          <button class="calc-btn btn-fn" data-val="^2" data-shift-val="^3" role="gridcell"><span>x²</span><span class="sub-label">x³</span></button>
+          <button class="calc-btn btn-fn" data-val="sqrt(" data-shift-val="cbrt(" role="gridcell"><span>√</span><span class="sub-label">∛</span></button>
+          <button class="calc-btn btn-fn" data-val="(" role="gridcell"><span>(</span></button>
+          <button class="calc-btn btn-fn" data-val=")" role="gridcell"><span>)</span></button>
+          <button class="calc-btn btn-fn" data-val="Ans" role="gridcell"><span>Ans</span><span class="sub-label">History</span></button>
+          <button class="calc-btn btn-num" data-val="7" role="gridcell">7</button>
+          <button class="calc-btn btn-num" data-val="8" role="gridcell">8</button>
+          <button class="calc-btn btn-num" data-val="9" role="gridcell">9</button>
+          <button class="calc-btn btn-op" data-val="÷" role="gridcell">÷</button>
+          <button class="calc-btn btn-op" data-val="×" role="gridcell">×</button>
+        </div>
+          <button class="calc-btn btn-num" data-val="4" role="gridcell">4</button>
+          <button class="calc-btn btn-num" data-val="5" role="gridcell">5</button>
+          <button class="calc-btn btn-num" data-val="6" role="gridcell">6</button>
+          <button class="calc-btn btn-op" data-val="-" role="gridcell">−</button>
+          <button class="calc-btn btn-op" data-val="+" role="gridcell">+</button>
+          <button class="calc-btn btn-num" data-val="1" role="gridcell">1</button>
+          <button class="calc-btn btn-num" data-val="2" role="gridcell">2</button>
+          <button class="calc-btn btn-num" data-val="3" role="gridcell">3</button>
+          <button class="calc-btn btn-fn" data-val="ln(" role="gridcell"><span>ln</span><span class="sub-label">logₑ</span></button>
+          <button id="btn-equals" class="calc-btn btn-equals" style="grid-row: span 2; min-height: 98px;" role="gridcell" aria-label="Calculate result">=</button>
+          <button class="calc-btn btn-num" data-val="0" style="grid-column: span 2;" role="gridcell">0</button>
+          <button class="calc-btn btn-num" data-val="." role="gridcell">.</button>
+          <button class="calc-btn btn-fn" data-val="°" role="gridcell"><span>°</span><span class="sub-label">Deg</span></button>
+        </div>
+      </div>
+    </section>
+    <aside class="side-panel">
+      <div id="steps-card" class="panel-card steps-card hidden">
+        <div class="panel-title"><span>📝 Step-by-Step Solution</span><div style="display: flex; gap: 0.35rem;"><button id="btn-copy-latex" class="tool-btn text-xs" aria-label="Copy LaTeX">Copy LaTeX</button><button id="btn-copy-md" class="tool-btn text-xs" aria-label="Copy Markdown">Copy MD</button><button id="btn-print-pdf" class="tool-btn text-xs" aria-label="Export as PDF">🖨️ PDF</button></div></div>
+        <div id="steps-content" class="steps-wrapper"><p style="color: var(--text-muted); text-align: center; padding: 2rem;">Press = to see step-by-step derivation</p></div>
+      </div>
+      <div id="triangle-solver-card" class="panel-card">
+        <div class="panel-title"><span>📐 Right Triangle Solver</span></div>
+        <div class="triangle-inputs" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.75rem;">
+          <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem;"><span>Side a</span><input type="number" id="tri-side-a" class="tool-btn" placeholder="opposite A" step="any" style="padding: 0.4rem; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-primary);"></label>
+          <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem;"><span>Side b</span><input type="number" id="tri-side-b" class="tool-btn" placeholder="opposite B" step="any" style="padding: 0.4rem; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-primary);"></label>
+          <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem;"><span>Side c (hyp)</span><input type="number" id="tri-side-c" class="tool-btn" placeholder="hypotenuse" step="any" style="padding: 0.4rem; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-primary);"></label>
+          <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem;"><span>Angle A</span><input type="number" id="tri-angle-a" class="tool-btn" placeholder="° or rad" step="any" style="padding: 0.4rem; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-primary);"></label>
+          <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem;"><span>Angle B</span><input type="number" id="tri-angle-b" class="tool-btn" placeholder="° or rad" step="any" style="padding: 0.4rem; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-primary);"></label>
+          <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem;"><span>Angle C = 90°</span><input type="number" id="tri-angle-c" class="tool-btn" value="90" readonly style="padding: 0.4rem; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-muted);"></label>
+        </div>
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;"><button id="btn-tri-solve" class="tool-btn" style="flex: 1; font-weight: 700;" aria-label="Solve triangle">Solve</button><button id="btn-tri-clear" class="tool-btn" style="flex: 1;" aria-label="Clear triangle inputs">Clear</button></div>
+        <div id="triangle-results" class="triangle-results" style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;"><p style="text-align: center; padding: 0.5rem;">Enter any 2 known values, then press Solve.</p></div>
+      </div>
+      <div class="panel-card">
+        <div class="panel-title"><span>🕒 Calculation History</span><div style="display: flex; gap: 0.35rem;"><button id="btn-export-csv" class="tool-btn text-xs" title="Export History as CSV" aria-label="Export as CSV">📥 CSV</button><button id="btn-clear-history" class="tool-btn text-xs" title="Clear History" aria-label="Clear history">Clear</button></div></div>
+        <div id="history-list" class="history-list" style="max-height: 220px; overflow-y: auto;" aria-live="polite"><p style="color: var(--text-muted); text-align: center; padding: 1rem;">No calculations yet</p></div>
+      </div>
+    </aside>
+  </main>
+  <section class="content-section">
+    <article class="prose-block">
+      <h2>How to Use the Calcbucket Trigonometry Calculator</h2>
+      <p>The <strong>Calcbucket Trigonometry Calculator</strong> is a specialized tool for trigonometric calculations, featuring all six trigonometric functions and their inverses, hyperbolic variants, a right triangle solver, and arbitrary 32-digit decimal precision.</p>
+      <h3>Trigonometric Functions Available</h3>
+      <table class="shortcuts-table" style="margin: 1rem 0;">
+        <thead><tr><th>Function</th><th>Button</th><th>Shift (Inverse)</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Sine</td><td>sin</td><td>asin</td><td>sin(θ) = opposite/hypotenuse</td></tr>
+          <tr><td>Cosine</td><td>cos</td><td>acos</td><td>cos(θ) = adjacent/hypotenuse</td></tr>
+          <tr><td>Tangent</td><td>tan</td><td>atan</td><td>tan(θ) = opposite/adjacent</td></tr>
+          <tr><td>Cosecant</td><td>csc</td><td>acsc</td><td>csc(θ) = 1/sin(θ)</td></tr>
+          <tr><td>Secant</td><td>sec</td><td>asec</td><td>sec(θ) = 1/cos(θ)</td></tr>
+          <tr><td>Cotangent</td><td>cot</td><td>acot</td><td>cot(θ) = 1/tan(θ)</td></tr>
+          <tr><td>Hyperbolic Sine</td><td>sinh</td><td>asinh</td><td>sinh(x) = (eˣ - e⁻ˣ)/2</td></tr>
+          <tr><td>Hyperbolic Cosine</td><td>cosh</td><td>acosh</td><td>cosh(x) = (eˣ + e⁻ˣ)/2</td></tr>
+          <tr><td>Hyperbolic Tangent</td><td>tanh</td><td>atanh</td><td>tanh(x) = sinh(x)/cosh(x)</td></tr>
+        </tbody>
+      </table>
+      <h3>Desktop Keyboard Shortcuts</h3>
+      <table class="shortcuts-table">
+        <thead><tr><th>Key</th><th>Action</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><code>0</code> – <code>9</code></td><td>Input digits</td><td>Press <code>7</code> to input 7</td></tr>
+          <tr><td><code>.</code></td><td>Decimal point</td><td></td></tr>
+          <tr><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></td><td>Basic operators</td><td>Press <code>*</code> for ×</td></tr>
+          <tr><td><code>Enter</code> or <code>=</code></td><td>Calculate</td><td></td></tr>
+          <tr><td><code>Backspace</code></td><td>Delete (DEL)</td><td></td></tr
+          <tr><td><code>Escape</code> or <code>c</code></td><td>All Clear (AC)</td><td></td></tr>
+          <tr><td><code>s</code></td><td>sin(</td><td></td></tr>
+          <tr><td><code>c</code></td><td>cos(</td><td></td></tr>
+          <tr><td><code>t</code></td><td>tan(</td><td></td></tr>
+          <tr><td><code>Shift+S</code></td><td>asin(</td><td></td></tr>
+          <tr><td><code>Shift+C</code></td><td>acos(</td><td></td></tr>
+          <tr><td><code>Shift+T</code></td><td>atan(</td><td></td></tr>
+          <tr><td><code>p</code></td><td>π constant</td><td>Inserts π</td></tr>
+          <tr><td><code>d</code></td><td>Toggle DEG/RAD/GRAD</td><td></td></tr>
+          <tr><td><code>°</code> (Shift+8)</td><td>Degree symbol</td><td>Auto-converts to radians in RAD mode</td></tr>
+          <tr><td><code>(</code> <code>)</code></td><td>Parentheses</td><td></td></tr>
+        </tbody>
+      </table>
+    </article>
+    <article class="prose-block">
+      <h2>Trigonometric Identities &amp; Formulas</h2>
+      <p>All calculations use 32-digit precision via Decimal.js. Angle mode (DEG/RAD/GRAD) affects function evaluation. Key identities used in step-by-step derivations:</p>
+      <h3>Pythagorean Identities</h3>
+      <ul style="padding-left: 1.5rem; margin-bottom: 1rem;"><li><strong>sin²θ + cos²θ = 1</strong></li><li><strong>1 + tan²θ = sec²θ</strong></li><li><strong>1 + cot²θ = csc²θ</strong></li></ul>
+      <h3>Reciprocal Relationships</h3>
+      <ul style="padding-left: 1.5rem; margin-bottom: 1rem;"><li>csc θ = 1/sin θ &nbsp;&nbsp; sec θ = 1/cos θ &nbsp;&nbsp; cot θ = 1/tan θ</li><li>asin(x) = π/2 − acos(x) &nbsp;&nbsp; acsc(x) = asin(1/x)</li></ul>
+      <h3>Right Triangle Formulas</h3>
+      <ul style="padding-left: 1.5rem; margin-bottom: 1rem;"><li><strong>Law of Sines:</strong> a/sin(A) = b/sin(B) = c/sin(C)</li><li><strong>Law of Cosines:</strong> c² = a² + b² − 2ab·cos(C)</li><li><strong>Area:</strong> ½ab·sin(C) = ½bc·sin(A) = ½ac·sin(B)</li><li><strong>Pythagorean:</strong> a² + b² = c² (for right triangles)</li></ul>
+      <h3>Special Angles (Exact Values)</h3>
+      <table class="shortcuts-table" style="margin: 1rem 0;"><thead><tr><th>Angle</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody><tr><td>0° (0)</td><td>0</td><td>1</td><td>0</td></tr><tr><td>30° (π/6)</td><td>½</td><td>√3/2</td><td>√3/3</td></tr><tr><td>45° (π/4)</td><td>√2/2</td><td>√2/2</td><td>1</td></tr><tr><td>60° (π/3)</td><td>√3/2</td><td>½</td><td>√3</td></tr><tr><td>90° (π/2)</td><td>1</td><td>0</td><td>undefined</td></tr></tbody></table>
+    </article>
+    <article class="prose-block">
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <h3>How do I calculate csc, sec, and cot?</h3><p>The calculator provides dedicated buttons for cosecant (csc = 1/sin), secant (sec = 1/cos), and cotangent (cot = 1/tan). You can also type <code>csc(</code>, <code>sec(</code>, or <code>cot(</code> directly. Their inverses (acsc, asec, acot) are accessed via the SHIFT modifier.</p>
+      <h3>Can I solve right triangles with this calculator?</h3><p>Yes! Use the <strong>Right Triangle Solver</strong> panel on the right. Enter any two known values (two sides, or one side and one acute angle), then press <strong>Solve</strong>. It computes all missing sides, angles, area, and perimeter using Law of Sines and Law of Cosines with step-by-step derivations shown in the Steps panel.</p>
+      <h3>What is the difference between DEG, RAD, and GRAD modes?</h3><p><strong>DEG</strong> = Degrees (360° full circle), <strong>RAD</strong> = Radians (2π full circle), <strong>GRAD</strong> = Gradians (400<sup>g</sup> full circle). The mode affects all trigonometric function inputs and outputs. Switch using the DEG/RAD/GRAD button in the mode bar or press <kbd>d</kbd> on keyboard.</p>
+      <h3>Why does tan(90°) give a Math Error?</h3><p>tan(90°) = sin(90°)/cos(90°) = 1/0. Division by zero is undefined. In RAD mode, tan(π/2) similarly diverges. The calculator correctly reports this as a domain error.</p>
+      <h3>How accurate are the inverse trigonometric functions?</h3><p>All calculations use 32-digit decimal precision via Decimal.js. Inverse functions return principal values: asin ∈ [-90°, 90°], acos ∈ [0°, 180°], atan ∈ (-90°, 90°). Domain errors (e.g., asin(2) or acsc(0.5)) are caught and reported with clear messages.</p>
+      <h3>Can I share my trigonometry calculation?</h3><p>Yes! Click the <strong>🔗 Share</strong> button. The URL will include your expression and angle mode (e.g., <code>calcbucket.com/trigonometry?calc=sin(45)&amp;mode=DEG</code>), allowing exact reproduction.</p>
+    </article>
+    <article class="prose-block">
+      <h2>Explore More Free Calculators on Calcbucket</h2>
+      <div class="cluster-grid">
+        <a href="/scientific" class="cluster-card"><strong>🧮 Scientific Calculator</strong><p class="text-xs text-slate-400 mt-1">Full Casio fx-991ES PLUS emulation with all scientific functions.</p></a>
+        <a href="/matrix" class="cluster-card"><strong>🔢 Matrix Calculator</strong><p class="text-xs text-slate-400 mt-1">Determinants, inverses, eigenvalues, and Gaussian elimination.</p></a>
+        <a href="/statistics" class="cluster-card"><strong>📊 Statistics Calculator</strong><p class="text-xs text-slate-400 mt-1">Mean, SD, regression, distributions, and confidence intervals.</p></a>
+        <a href="/quadratic" class="cluster-card"><strong>📐 Quadratic Formula Solver</strong><p class="text-xs text-slate-400 mt-1">Real and complex roots with discriminant steps.</p></a>
+      </div>
+    </article>
+  </section>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="/" class="logo-brand"><span>🧮 Calcbucket</span></a><p>The next-generation free scientific calculator portal. Built for precision, accessibility, and students worldwide.</p></div>
+      <nav class="footer-nav"><h4>Calculators</h4><ul><li><a href="/scientific">Scientific Calculator</a></li><li><a href="/trigonometry">Trigonometry Calculator</a></li><li><a href="/matrix">Matrix Calculator</a></li><li><a href="/statistics">Statistics Calculator</a></li><li><a href="/quadratic">Quadratic Solver</a></li><li><a href="/converter">Unit Converter</a></li></ul></nav>
+      <nav class="footer-nav"><h4>Resources</h4><ul><li><a href="#shortcuts">Keyboard Shortcuts</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://github.com/calcbucket/calcbucket" target="_blank" rel="noopener">GitHub Repository</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/docs">Documentation</a></li></ul></nav>
+      <nav class="footer-nav"><h4>Legal</h4><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/accessibility">Accessibility Statement</a></li></ul></nav>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Calcbucket.com — All rights reserved.</p><p>Open source under MIT License. <a href="https://github.com/calcbucket/calcbucket" target="_blank" rel="noopener">View Source</a></p></div>
+  </footer>
+  <script src="js/vendor/decimal.min.js"></script>
+  <script src="js/vendor/katex.min.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/steps.js"></script>
+  <script src="js/ui-trig.js"></script>
+  <script>if ('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('sw.js').catch(() => {});});}</script>
+</body>
+</html>
