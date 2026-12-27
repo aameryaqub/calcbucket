@@ -53,6 +53,7 @@ export default function CalculatorsQuadraticFormulaPage() {
         { href: '/derivatives', label: 'Derivative Calculator' },
         { href: '/calculators', label: 'All Calculators' },
       ]}
+      relatedGuides={['how-to-find-the-discriminant-step-by-step']}
       jsonLd={{
         name: 'Quadratic Formula Calculator',
         url: 'https://calcbucket.com/calculators/quadratic-formula',

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import React from 'react';
 import AeoQuickSummary, { type AeoSummaryData } from '@/components/templates/AeoQuickSummary';
+import RelatedGuidesSection from '@/components/templates/RelatedGuidesSection';
 import { ALL_CALCULATORS } from '@/config/calculators.config';
 
 interface FAQ { q: string; a: string; }
@@ -18,6 +19,7 @@ interface CalcPageShellProps {
   theorySection?: React.ReactNode;
   faqs?: FAQ[];
   related?: RelatedCalc[];
+  relatedGuides?: string[];
   disciplineHub?: { label: string; href: string };
   jsonLd?: object;
 }
@@ -54,6 +56,7 @@ export default function CalcPageShell({
   theorySection,
   faqs,
   related,
+  relatedGuides,
   disciplineHub,
   jsonLd,
 }: CalcPageShellProps) {
@@ -186,6 +189,9 @@ export default function CalcPageShell({
               ))}
             </dl>
           </section>
+        )}
+        {relatedGuides && relatedGuides.length > 0 && (
+          <RelatedGuidesSection slugs={relatedGuides} />
         )}
         {(related && related.length > 0) || disciplineHub ? (
           <section className="space-y-4">

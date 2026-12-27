@@ -50,6 +50,7 @@ export default function CalculatorsOhmsLawPage() {
         { href: '/physics/pressure', label: 'Pressure Calculator' },
         { href: '/physics', label: 'Physics Hub' },
       ]}
+      relatedGuides={['ohms-law-triangle-and-practice-problems']}
       jsonLd={{
         name: "Ohm's Law & Circuit Power Calculator",
         url: 'https://calcbucket.com/calculators/ohms-law',

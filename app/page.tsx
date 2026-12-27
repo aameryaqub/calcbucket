@@ -3,6 +3,7 @@ import { calcPageMetadata } from '@/components/templates/CalcPageShell';
 import { getCalculatorContent } from '@/content';
 import ScientificCalculatorWorkbench from '@/components/calculator/ScientificCalculatorWorkbench';
 import AeoQuickSummary from '@/components/templates/AeoQuickSummary';
+import RelatedGuidesSection from '@/components/templates/RelatedGuidesSection';
 import KaTeXBlock from '@/components/ui/KaTeXBlock';
 import { WorkedExamplesSection, FAQsSection, RelatedCalculatorsSection } from '@/components/templates/ContentSections';
 import type { CalculatorContent } from '@/content/tier1';
@@ -103,6 +104,12 @@ export default function HomePage() {
         {content?.relatedSlugs && content.relatedSlugs.length > 0 && (
           <RelatedCalculatorsSection slugs={content.relatedSlugs} />
         )}
+        <RelatedGuidesSection
+          slugs={[
+            'degrees-vs-radians-scientific-calculator-guide',
+            'ieee-754-floating-point-vs-arbitrary-precision',
+          ]}
+        />
       </div>
     </>
   );

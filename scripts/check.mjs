@@ -88,6 +88,10 @@ const EXPECTED_ROUTES = [
   '/calculators/unit-converter/kilograms-to-pounds',
   '/calculators/unit-converter/celsius-to-fahrenheit',
   '/calculators/unit-converter/mph-to-kmh',
+  '/guides/how-to-find-the-discriminant-step-by-step',
+  '/guides/ohms-law-triangle-and-practice-problems',
+  '/guides/degrees-vs-radians-scientific-calculator-guide',
+  '/guides/ieee-754-floating-point-vs-arbitrary-precision',
 ];
 
 // Helper Functions

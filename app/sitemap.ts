@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { ALL_CALCULATORS } from '@/config/calculators.config';
 import { PSEO_VARIATIONS } from '@/data/calculators-seo';
+import { GUIDE_ARTICLES } from '@/data/guides';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://calcbucket.com';
@@ -47,6 +48,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: v.priority,
   }));
 
+  const guideRoutes = GUIDE_ARTICLES.map(g => ({
+    url: `${baseUrl}/guides/${g.slug}`,
+    lastModified: new Date(g.updatedAt),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
+
   const calculatorRoutes = ALL_CALCULATORS.map(calc => {
     const slug = calc.slug.startsWith('/') ? calc.slug : `/${calc.slug}`;
     const cleanUrl = slug === '/' ? baseUrl : `${baseUrl}${slug}`;
@@ -61,7 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Deduplicate strictly by absolute canonical url
   const urlMap = new Map<string, MetadataRoute.Sitemap[number]>();
 
-  [...staticRoutes, ...calculatorRoutes, ...variationRoutes].forEach(entry => {
+  [...staticRoutes, ...calculatorRoutes, ...variationRoutes, ...guideRoutes].forEach(entry => {
     const existing = urlMap.get(entry.url);
     if (!existing || (entry.priority ?? 0) > (existing.priority ?? 0)) {
       urlMap.set(entry.url, entry);
