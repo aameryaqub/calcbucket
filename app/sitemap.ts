@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { ALL_CALCULATORS } from '@/config/calculators.config';
+import { PSEO_VARIATIONS } from '@/data/calculators-seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://calcbucket.com';
@@ -7,11 +8,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     '',
     '/calculators',
+    '/calculators/quadratic-formula',
+    '/calculators/ohms-law',
+    '/calculus',
+    '/linear-algebra',
+    '/physics',
+    '/computer-systems',
     '/tutorials',
     '/formulas',
+    '/constants',
     '/about',
     '/contact',
     '/privacy',
+    '/privacy-policy',
+    '/academic-integrity',
     '/terms',
     '/accessibility',
   ].map(route => {
@@ -21,9 +31,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: cleanUrl,
       lastModified: new Date(),
       changeFrequency: 'weekly' as const,
-      priority: cleanUrl === baseUrl ? 1.0 : 0.8,
+      priority: cleanUrl === baseUrl
+        ? 1.0
+        : ['/about', '/contact', '/privacy', '/privacy-policy', '/academic-integrity', '/terms', '/accessibility'].includes(path)
+        ? 0.6
+        : 0.8,
     };
   });
+
+  const variationRoutes = PSEO_VARIATIONS.map(v => ({
+    url: `${baseUrl}${v.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: v.priority,
+  }));
 
   const calculatorRoutes = ALL_CALCULATORS.map(calc => {
     const slug = calc.slug.startsWith('/') ? calc.slug : `/${calc.slug}`;
@@ -39,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Deduplicate strictly by absolute canonical url
   const urlMap = new Map<string, MetadataRoute.Sitemap[number]>();
 
-  [...staticRoutes, ...calculatorRoutes].forEach(entry => {
+  [...staticRoutes, ...calculatorRoutes, ...variationRoutes].forEach(entry => {
     const existing = urlMap.get(entry.url);
     if (!existing || (entry.priority ?? 0) > (existing.priority ?? 0)) {
       urlMap.set(entry.url, entry);

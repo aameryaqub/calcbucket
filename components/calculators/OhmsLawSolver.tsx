@@ -13,9 +13,22 @@ const VARS: { key: SolveFor; label: string; sym: string; unit: string; placehold
   { key: 'power', label: 'Power', sym: 'P', unit: 'W', placeholder: 'e.g. 24' },
 ];
 
-export default function OhmsLawSolver() {
-  const [solveFor, setSolveFor] = useState<SolveFor>('voltage');
-  const [values, setValues] = useState<Record<SolveFor, string>>({ voltage: '', current: '', resistance: '', power: '' });
+interface OhmsLawSolverProps {
+  initialSolveFor?: SolveFor;
+  initialValues?: Partial<Record<SolveFor, string>>;
+}
+
+export default function OhmsLawSolver({
+  initialSolveFor = 'voltage',
+  initialValues,
+}: OhmsLawSolverProps = {}) {
+  const [solveFor, setSolveFor] = useState<SolveFor>(initialSolveFor);
+  const [values, setValues] = useState<Record<SolveFor, string>>({
+    voltage: initialValues?.voltage ?? '',
+    current: initialValues?.current ?? '',
+    resistance: initialValues?.resistance ?? '',
+    power: initialValues?.power ?? '',
+  });
   const [result, setResult] = useState<OhmsLawOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
 

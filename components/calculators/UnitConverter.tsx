@@ -59,11 +59,23 @@ const CATEGORIES: Record<string, Category> = {
   ]},
 };
 
-export default function UnitConverter({ category = 'length' }: { category?: string }) {
+interface UnitConverterProps {
+  category?: string;
+  initialFromIdx?: number;
+  initialToIdx?: number;
+  initialInput?: string;
+}
+
+export default function UnitConverter({
+  category = 'length',
+  initialFromIdx = 0,
+  initialToIdx = 1,
+  initialInput = '',
+}: UnitConverterProps) {
   const cat = CATEGORIES[category] ?? CATEGORIES.length;
-  const [fromIdx, setFromIdx] = useState(0);
-  const [toIdx, setToIdx] = useState(1);
-  const [input, setInput] = useState('');
+  const [fromIdx, setFromIdx] = useState(initialFromIdx);
+  const [toIdx, setToIdx] = useState(initialToIdx);
+  const [input, setInput] = useState(initialInput);
   const [result, setResult] = useState<string | null>(null);
 
   const convert = () => {

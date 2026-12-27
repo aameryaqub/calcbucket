@@ -1,10 +1,11 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Search, History, Bookmark, Sparkles, Binary } from 'lucide-react';
 import type { AngleMode } from '@/lib/engine/numerical';
+import CommandSearchModal from '@/components/layout/CommandSearchModal';
 
 interface NavbarProps {
   angleMode?: AngleMode;
@@ -18,8 +19,21 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenHistory,
 }) => {
   const pathname = usePathname();
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen(prev => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   return (
+    <>
     <header className="sticky top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_1px_8px_rgba(16,42,67,0.06)]">
       <div className="h-16 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Brand & Monogram */}
@@ -86,16 +100,17 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Right Action Utilities */}
         <div className="flex items-center gap-3">
           {/* Quick Search Bar Hook */}
-          <Link
-            href="/calculators"
-            className="hidden sm:flex items-center bg-surface-container-low rounded-xl px-3 py-1.5 w-44 lg:w-56 text-on-surface-variant hover:border-secondary border border-transparent transition-all shadow-sm"
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="hidden sm:flex items-center bg-surface-container-low rounded-xl px-3 py-1.5 w-44 lg:w-56 text-on-surface-variant hover:border-secondary border border-transparent transition-all shadow-sm text-left"
           >
             <Search className="w-4 h-4 mr-2 text-on-surface-variant" />
-            <span className="font-sans text-xs flex-1 select-none">Search 40+ tools...</span>
+            <span className="font-sans text-xs flex-1 select-none">Search 45+ tools...</span>
             <kbd className="font-mono text-[10px] bg-white text-on-surface-variant px-1.5 py-0.5 rounded shadow-[0_1px_2px_rgba(16,42,67,0.06)] font-semibold border border-outline-variant/40">
               ⌘K
             </kbd>
-          </Link>
+          </button>
 
           {/* Angular DEG / RAD Toggle */}
           <div className="flex items-center gap-0.5 bg-surface-container-low p-1 rounded-xl border border-outline-variant/40">
@@ -148,6 +163,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
     </header>
+    <CommandSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+    </>
   );
 };
 

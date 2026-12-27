@@ -5,10 +5,20 @@ import StepByStepDerivation, { DerivationStep } from '@/components/derivation/St
 import KaTeXBlock from '@/components/ui/KaTeXBlock';
 import AiExplanationCard from '@/components/ai/AiExplanationCard';
 
-export default function QuadraticSolver() {
-  const [a, setA] = useState('');
-  const [b, setB] = useState('');
-  const [c, setC] = useState('');
+interface QuadraticSolverProps {
+  initialA?: string;
+  initialB?: string;
+  initialC?: string;
+}
+
+export default function QuadraticSolver({
+  initialA = '',
+  initialB = '',
+  initialC = '',
+}: QuadraticSolverProps = {}) {
+  const [a, setA] = useState(initialA);
+  const [b, setB] = useState(initialB);
+  const [c, setC] = useState(initialC);
   const [solution, setSolution] = useState<QuadraticSolution | null>(null);
   const [error, setError] = useState<string | null>(null);
 

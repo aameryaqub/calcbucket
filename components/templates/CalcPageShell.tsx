@@ -15,26 +15,99 @@ interface CalcPageShellProps {
   theorySection?: React.ReactNode;
   faqs?: FAQ[];
   related?: RelatedCalc[];
+  disciplineHub?: { label: string; href: string };
   jsonLd?: object;
 }
 
 export function calcPageMetadata(title: string, description: string, slug: string): Metadata {
+  const url = slug === '/' ? 'https://calcbucket.com' : `https://calcbucket.com${slug}`;
   return {
     title,
     description,
-    alternates: { canonical: `https://calcbucket.com${slug}` },
-    openGraph: { title, description, url: `https://calcbucket.com${slug}` },
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      type: 'website',
+      siteName: 'CalcBucket',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+    },
   };
 }
 
 export default function CalcPageShell({
-  title, h1, intro, breadcrumbs, formulaBar, calculator, theorySection, faqs, related, jsonLd,
+  title,
+  h1,
+  intro,
+  breadcrumbs,
+  formulaBar,
+  calculator,
+  theorySection,
+  faqs,
+  related,
+  disciplineHub,
+  jsonLd,
 }: CalcPageShellProps) {
+  const breadcrumbListJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: b.label,
+      ...(b.href ? { item: b.href === '/' ? 'https://calcbucket.com' : `https://calcbucket.com${b.href}` } : {}),
+    })),
+  };
+
+  const faqPageJsonLd =
+    faqs && faqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map(f => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: f.a,
+            },
+          })),
+        }
+      : null;
+
   return (
     <>
       {jsonLd && (
-        <script type="application/ld+json" suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', applicationCategory: 'EducationalApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, ...jsonLd }) }}
+        <script
+          type="application/ld+json"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'SoftwareApplication',
+              applicationCategory: 'EducationalApplication',
+              operatingSystem: 'Any',
+              offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+              ...jsonLd,
+            }),
+          }}
+        />
+      )}
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbListJsonLd) }}
+      />
+      {faqPageJsonLd && (
+        <script
+          type="application/ld+json"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd) }}
         />
       )}
 
@@ -46,7 +119,17 @@ export default function CalcPageShell({
               {breadcrumbs.map((b, i) => (
                 <React.Fragment key={i}>
                   {i > 0 && <li aria-hidden>/</li>}
-                  <li>{b.href ? <Link href={b.href} className="hover:text-white">{b.label}</Link> : <span className="text-white font-medium" aria-current="page">{b.label}</span>}</li>
+                  <li>
+                    {b.href ? (
+                      <Link href={b.href} className="hover:text-white">
+                        {b.label}
+                      </Link>
+                    ) : (
+                      <span className="text-white font-medium" aria-current="page">
+                        {b.label}
+                      </span>
+                    )}
+                  </li>
                 </React.Fragment>
               ))}
             </ol>
@@ -78,18 +161,34 @@ export default function CalcPageShell({
             </dl>
           </section>
         )}
-        {related && related.length > 0 && (
-          <section>
-            <h2 className="font-headline text-lg font-bold text-on-surface mb-3">Related Calculators</h2>
-            <div className="flex gap-3 flex-wrap">
-              {related.map(({ href, label }) => (
-                <Link key={href} href={href} className="px-4 py-2 rounded-xl bg-white border border-outline-variant text-sm font-medium hover:bg-surface-container-low hover:border-secondary transition-colors">
-                  {label}
+        {(related && related.length > 0) || disciplineHub ? (
+          <section className="space-y-4">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <h2 className="font-headline text-lg font-bold text-on-surface">Related Calculators</h2>
+              {disciplineHub && (
+                <Link
+                  href={disciplineHub.href}
+                  className="text-xs font-semibold text-secondary hover:underline"
+                >
+                  STEM Discipline Hub: {disciplineHub.label} →
                 </Link>
-              ))}
+              )}
             </div>
+            {related && related.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                {related.map(({ href, label }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    className="px-4 py-3 rounded-xl bg-white border border-outline-variant text-sm font-medium text-primary hover:bg-surface-container-low hover:border-secondary transition-colors"
+                  >
+                    {label} →
+                  </Link>
+                ))}
+              </div>
+            )}
           </section>
-        )}
+        ) : null}
       </div>
     </>
   );

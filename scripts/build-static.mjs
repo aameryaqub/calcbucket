@@ -13,7 +13,9 @@ try {
     if (fs.existsSync(BACKUP_DIR)) {
       fs.rmSync(BACKUP_DIR, { recursive: true, force: true });
     }
-    fs.renameSync(API_DIR, BACKUP_DIR);
+    // Use copy + remove instead of rename for Windows compatibility
+    fs.cpSync(API_DIR, BACKUP_DIR, { recursive: true });
+    fs.rmSync(API_DIR, { recursive: true, force: true });
     movedApi = true;
     console.log('Temporarily excluded app/api for static export...');
   }
@@ -31,7 +33,8 @@ try {
     if (fs.existsSync(API_DIR)) {
       fs.rmSync(API_DIR, { recursive: true, force: true });
     }
-    fs.renameSync(BACKUP_DIR, API_DIR);
+    fs.cpSync(BACKUP_DIR, API_DIR, { recursive: true });
+    fs.rmSync(BACKUP_DIR, { recursive: true, force: true });
     console.log('Restored app/api.');
   }
 }

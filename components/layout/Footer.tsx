@@ -60,22 +60,22 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="mt-3 space-y-2 text-xs text-on-surface-variant">
               <li>
-                <Link href="/calculators" className="hover:text-secondary transition-colors">
+                <Link href="/calculus" className="hover:text-secondary transition-colors">
                   Calculus &amp; Analysis
                 </Link>
               </li>
               <li>
-                <Link href="/calculators" className="hover:text-secondary transition-colors">
+                <Link href="/linear-algebra" className="hover:text-secondary transition-colors">
                   Linear Algebra &amp; Matrices
                 </Link>
               </li>
               <li>
-                <Link href="/calculators" className="hover:text-secondary transition-colors">
+                <Link href="/physics" className="hover:text-secondary transition-colors">
                   Applied Physics &amp; Mechanics
                 </Link>
               </li>
               <li>
-                <Link href="/calculators" className="hover:text-secondary transition-colors">
+                <Link href="/computer-systems" className="hover:text-secondary transition-colors">
                   Computer Systems &amp; Bitwise ALU
                 </Link>
               </li>
@@ -89,23 +89,28 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="mt-3 space-y-2 text-xs text-on-surface-variant">
               <li>
-                <Link href="/calculators" className="hover:text-secondary transition-colors">
+                <Link href="/privacy-policy" className="hover:text-secondary transition-colors">
                   Student Data Privacy (FERPA / COPPA)
                 </Link>
               </li>
               <li>
-                <Link href="/calculators" className="hover:text-secondary transition-colors">
+                <Link href="/academic-integrity" className="hover:text-secondary transition-colors">
                   Academic Integrity Policy
                 </Link>
               </li>
               <li>
-                <Link href="/calculators" className="hover:text-secondary transition-colors">
+                <Link href="/accessibility" className="hover:text-secondary transition-colors">
                   Accessibility Standards
                 </Link>
               </li>
               <li>
-                <Link href="/calculators" className="hover:text-secondary transition-colors">
+                <Link href="/constants" className="hover:text-secondary transition-colors">
                   CODATA 2022 Physical Constants
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-secondary transition-colors">
+                  About CalcBucket
                 </Link>
               </li>
             </ul>
