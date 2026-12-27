@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/physics',
     '/computer-systems',
     '/tutorials',
+    '/guides',
     '/formulas',
     '/constants',
     '/about',

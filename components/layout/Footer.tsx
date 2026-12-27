@@ -36,18 +36,23 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/quadratic" className="hover:text-secondary transition-colors">
+                <Link href="/calculators/quadratic-formula" className="hover:text-secondary transition-colors">
                   Quadratic Formula Analyzer
                 </Link>
               </li>
               <li>
-                <Link href="/physics/ohms-law" className="hover:text-secondary transition-colors">
+                <Link href="/calculators/ohms-law" className="hover:text-secondary transition-colors">
                   Ohm&apos;s Law &amp; Circuit Power
                 </Link>
               </li>
               <li>
                 <Link href="/calculators" className="hover:text-secondary transition-colors">
                   All 40+ Calculators Directory
+                </Link>
+              </li>
+              <li>
+                <Link href="/guides" className="hover:text-secondary transition-colors">
+                  STEM Study Guides
                 </Link>
               </li>
             </ul>

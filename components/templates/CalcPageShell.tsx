@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import React from 'react';
+import AeoQuickSummary, { type AeoSummaryData } from '@/components/templates/AeoQuickSummary';
+import { ALL_CALCULATORS } from '@/config/calculators.config';
 
 interface FAQ { q: string; a: string; }
 interface RelatedCalc { href: string; label: string; }
@@ -12,6 +14,7 @@ interface CalcPageShellProps {
   breadcrumbs: { label: string; href?: string }[];
   formulaBar?: React.ReactNode;
   calculator: React.ReactNode;
+  aeo?: AeoSummaryData;
   theorySection?: React.ReactNode;
   faqs?: FAQ[];
   related?: RelatedCalc[];
@@ -47,12 +50,34 @@ export default function CalcPageShell({
   breadcrumbs,
   formulaBar,
   calculator,
+  aeo,
   theorySection,
   faqs,
   related,
   disciplineHub,
   jsonLd,
 }: CalcPageShellProps) {
+  const matchedCalc = !aeo
+    ? ALL_CALCULATORS.find(
+        c =>
+          c.name.toLowerCase() === h1.toLowerCase() ||
+          (jsonLd && 'url' in jsonLd && typeof jsonLd.url === 'string' && jsonLd.url.endsWith(c.slug))
+      )
+    : undefined;
+
+  const resolvedAeo: AeoSummaryData | undefined =
+    aeo ??
+    (matchedCalc
+      ? {
+          definition: `${matchedCalc.name} is a deterministic STEM tool that computes ${matchedCalc.description.charAt(0).toLowerCase()}${matchedCalc.description.slice(1)} All intermediate steps and exact results are evaluated client-side with zero telemetry.`,
+          formulaLatex: matchedCalc.primaryFormula,
+          steps: [
+            'Enter your known input values and select the appropriate units or mode.',
+            'Click Calculate / Solve to execute the arbitrary-precision formula.',
+            'Review the exact result, step-by-step derivation, and related STEM tools.',
+          ],
+        }
+      : undefined);
   const breadcrumbListJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -147,6 +172,7 @@ export default function CalcPageShell({
 
       <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
         {calculator}
+        {resolvedAeo && <AeoQuickSummary title={h1} data={resolvedAeo} />}
         {theorySection}
         {faqs && faqs.length > 0 && (
           <section>

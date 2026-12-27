@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { calcPageMetadata } from '@/components/templates/CalcPageShell';
 import { getCalculatorContent } from '@/content';
 import ScientificCalculatorWorkbench from '@/components/calculator/ScientificCalculatorWorkbench';
+import AeoQuickSummary from '@/components/templates/AeoQuickSummary';
 import KaTeXBlock from '@/components/ui/KaTeXBlock';
 import { WorkedExamplesSection, FAQsSection, RelatedCalculatorsSection } from '@/components/templates/ContentSections';
 import type { CalculatorContent } from '@/content/tier1';
@@ -33,12 +34,38 @@ export default function HomePage() {
           '@type': 'SoftwareApplication',
           name: 'CalcBucket Scientific Calculator',
           applicationCategory: 'EducationalApplication',
-          operatingSystem: 'Web',
+          operatingSystem: 'Any',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
           url: 'https://calcbucket.com',
           description: 'Free scientific calculator with step-by-step solutions for US university students.',
         }) }}
       />
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://calcbucket.com' },
+          ],
+        }) }}
+      />
+      {content?.faqs && content.faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: content.faqs.map(f => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          }) }}
+        />
+      )}
 
       <section className="bg-primary-container py-6 sm:py-8">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,6 +80,20 @@ export default function HomePage() {
 
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
         <ScientificCalculatorWorkbench />
+        <AeoQuickSummary
+          title="Scientific Calculator"
+          data={{
+            definition:
+              'A scientific calculator evaluates trigonometric, logarithmic, exponential, and algebraic expressions using strict PEMDAS precedence and 32-digit Decimal.js arithmetic, eliminating binary floating-point rounding errors while displaying exact radical forms and step-by-step derivations.',
+            formulaLatex: '\\sin(\\theta),\\ \\cos(\\theta),\\ \\ln(x),\\ \\log_{10}(x),\\ \\sqrt{x},\\ x^y',
+            formulaText: 'PEMDAS: Parentheses -> Exponents -> Multiply/Divide -> Add/Subtract',
+            steps: [
+              'Choose DEG or RAD angle mode and select Modern or Casio fx-991ES PLUS skin.',
+              'Enter your expression via keyboard or keypad and press = to compute.',
+              'Inspect the exact value, radical form, and optional AI tutoring explanation.',
+            ],
+          }}
+        />
         {content?.workedExamples && content.workedExamples.length > 0 && (
           <WorkedExamplesSection examples={content.workedExamples} />
         )}

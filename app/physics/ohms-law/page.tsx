@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import OhmsLawSolver from '@/components/calculators/OhmsLawSolver';
+import AeoQuickSummary from '@/components/templates/AeoQuickSummary';
 import KaTeXBlock from '@/components/ui/KaTeXBlock';
 
 export const metadata: Metadata = {
@@ -32,9 +33,35 @@ export default function OhmsLawPage() {
           '@type': 'SoftwareApplication',
           name: "Ohm's Law Calculator",
           applicationCategory: 'EducationalApplication',
-          operatingSystem: 'Web',
+          operatingSystem: 'Any',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
           url: 'https://calcbucket.com/physics/ohms-law',
+        })}}
+      />
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://calcbucket.com' },
+            { '@type': 'ListItem', position: 2, name: 'Calculators', item: 'https://calcbucket.com/calculators' },
+            { '@type': 'ListItem', position: 3, name: "Ohm's Law" },
+          ],
+        })}}
+      />
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: FAQS.map(f => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
         })}}
       />
 
@@ -68,6 +95,21 @@ export default function OhmsLawPage() {
       <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
         {/* Calculator */}
         <OhmsLawSolver />
+
+        <AeoQuickSummary
+          title="Ohm's Law & Circuit Power"
+          data={{
+            definition:
+              "Ohm's Law states that the electric current through a linear conductor is directly proportional to applied voltage and inversely proportional to resistance (V = I × R). Combined with Joule's Law (P = V × I), any two known circuit values determine the remaining two.",
+            formulaLatex: 'V = I \\times R, \\quad P = V \\times I = I^2 R = \\frac{V^2}{R}',
+            formulaText: 'V = I * R | I = V / R | R = V / I | P = V * I',
+            steps: [
+              'Select the target variable you want to solve (Voltage, Current, Resistance, or Power).',
+              'Enter any two known circuit parameters in Volts, Amps, Ohms, or Watts.',
+              'Click Solve to view the computed values and step-by-step algebraic proof.',
+            ],
+          }}
+        />
 
         {/* Variable reference */}
         <section className="bg-white border border-outline-variant rounded-xl p-6 shadow-card">

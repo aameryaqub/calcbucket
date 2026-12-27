@@ -26,6 +26,17 @@ export default function CalculatorsQuadraticFormulaPage() {
         </div>
       }
       calculator={<QuadraticSolver />}
+      aeo={{
+        definition:
+          'The quadratic formula solves any second-degree polynomial equation ax² + bx + c = 0 (with a ≠ 0) for its exact real or complex conjugate roots, while the discriminant Δ = b² − 4ac classifies root count and parabola vertex coordinates.',
+        formulaLatex: 'x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\quad \\Delta = b^2 - 4ac',
+        formulaText: 'x = (-b ± sqrt(b^2 - 4ac)) / (2a)',
+        steps: [
+          'Enter real coefficients a (non-zero), b, and c from ax² + bx + c = 0.',
+          'Compute the discriminant Δ = b² − 4ac to determine real vs. complex roots.',
+          'Read exact radical/decimal roots, vertex (h, k), and step-by-step derivation.',
+        ],
+      }}
       faqs={[
         {
           q: 'What does the discriminant b² − 4ac tell us?',

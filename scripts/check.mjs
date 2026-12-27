@@ -23,6 +23,7 @@ if (!fs.existsSync(SITEMAP_PATH)) {
 const EXPECTED_ROUTES = [
   '/',
   '/calculators',
+  '/guides',
   '/formulas',
   '/tutorials',
   '/unit-converter',

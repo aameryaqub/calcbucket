@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import QuadraticSolver from '@/components/calculators/QuadraticSolver';
+import AeoQuickSummary from '@/components/templates/AeoQuickSummary';
 import KaTeXBlock from '@/components/ui/KaTeXBlock';
 import { calcPageMetadata } from '@/components/templates/CalcPageShell';
 import { getCalculatorContent } from '@/content';
@@ -33,12 +34,40 @@ export default function QuadraticPage() {
           '@type': 'SoftwareApplication',
           name: 'Quadratic Formula Calculator',
           applicationCategory: 'EducationalApplication',
-          operatingSystem: 'Web',
+          operatingSystem: 'Any',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
           url: 'https://calcbucket.com/quadratic',
           description: 'Step-by-step quadratic equation solver with discriminant analysis and vertex coordinates.',
         })}}
       />
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://calcbucket.com' },
+            { '@type': 'ListItem', position: 2, name: 'Calculators', item: 'https://calcbucket.com/calculators' },
+            { '@type': 'ListItem', position: 3, name: 'Quadratic Formula' },
+          ],
+        })}}
+      />
+      {content?.faqs && content.faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: content.faqs.map(f => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          })}}
+        />
+      )}
 
       <div className="bg-primary-container py-8">
         <div className="max-w-5xl mx-auto px-4">
@@ -70,6 +99,21 @@ export default function QuadraticPage() {
       <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
         {/* Calculator */}
         <QuadraticSolver />
+
+        <AeoQuickSummary
+          title="Quadratic Formula"
+          data={{
+            definition:
+              'The quadratic formula solves any second-degree polynomial equation ax² + bx + c = 0 (with a ≠ 0) for its exact real or complex conjugate roots, while the discriminant Δ = b² − 4ac classifies root count and parabola vertex coordinates.',
+            formulaLatex: 'x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\quad \\Delta = b^2 - 4ac',
+            formulaText: 'x = (-b ± sqrt(b^2 - 4ac)) / (2a)',
+            steps: [
+              'Enter real coefficients a (non-zero), b, and c from ax² + bx + c = 0.',
+              'Compute the discriminant Δ = b² − 4ac to determine real vs. complex roots.',
+              'Read exact radical/decimal roots, vertex (h, k), and step-by-step derivation.',
+            ],
+          }}
+        />
 
         {/* Theory */}
         <section className="bg-white border border-outline-variant rounded-xl p-6 shadow-card">

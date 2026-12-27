@@ -165,6 +165,11 @@ export default function ProgrammaticVariationPage({
         </div>
       }
       calculator={renderPreconfiguredWidget(entry)}
+      aeo={{
+        definition: entry.metaDescription,
+        formulaLatex: entry.formulaLatex,
+        steps: entry.howToUse.slice(0, 3),
+      }}
       theorySection={theorySection}
       faqs={entry.faqs}
       related={entry.relatedSlugs}

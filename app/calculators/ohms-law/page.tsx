@@ -27,6 +27,17 @@ export default function CalculatorsOhmsLawPage() {
         </div>
       }
       calculator={<OhmsLawSolver />}
+      aeo={{
+        definition:
+          "Ohm's Law states that the electric current through a linear conductor is directly proportional to applied voltage and inversely proportional to resistance (V = I × R). Combined with Joule's Law (P = V × I), any two known circuit values determine the remaining two.",
+        formulaLatex: 'V = I \\times R, \\quad P = V \\times I = I^2 R = \\frac{V^2}{R}',
+        formulaText: 'V = I * R | I = V / R | R = V / I | P = V * I',
+        steps: [
+          'Select the target variable you want to solve (Voltage, Current, Resistance, or Power).',
+          'Enter any two known circuit parameters in Volts, Amps, Ohms, or Watts.',
+          'Click Solve to view the computed values and step-by-step algebraic proof.',
+        ],
+      }}
       faqs={[
         {
           q: "How do I use Ohm's Law calculator?",
