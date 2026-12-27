@@ -5,7 +5,7 @@ import CalcPageShell, { calcPageMetadata } from '@/components/templates/CalcPage
 
 export const metadata: Metadata = calcPageMetadata(
   'Average Calculator — Mean, Median & Mode',
-  'Compute the arithmetic mean (average), median, mode, sum, range, and standard deviation of any dataset instantly.',
+  'Compute the arithmetic mean (average), median, mode, sum, range, and standard deviation of any numerical dataset with instant step-by-step math.',
   '/calculators/average'
 );
 

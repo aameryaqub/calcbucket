@@ -4,8 +4,8 @@ import KaTeXBlock from '@/components/ui/KaTeXBlock';
 import CalcPageShell, { calcPageMetadata } from '@/components/templates/CalcPageShell';
 
 export const metadata: Metadata = calcPageMetadata(
-  'Final Grade Calculator — Weighted Exam Score Solver',
-  'Calculate the exact score you need on your final exam to achieve your desired course grade based on current grade and exam weight.',
+  'Final Grade Calculator & Exam Score Solver',
+  'Calculate the exact score you need on your final exam to achieve your desired course grade based on your current average and syllabus exam weight.',
   '/calculators/final-grade'
 );
 

@@ -41,13 +41,13 @@ export const TIER1_CONTENT: Record<string, CalculatorContent> = {
       {
         title: 'Mixed Operations with Powers and Roots',
         problem: '2.5³ + √16',
-        answer: '21.625',
+        answer: '19.625',
         explanation: 'First compute 2.5³ = 15.625, then √16 = 4. Sum = 15.625 + 4 = 19.625. (Note: 2.5³ = 2.5 × 2.5 × 2.5 = 15.625)'
       },
       {
         title: 'Trigonometric and Logarithmic Combination',
         problem: 'sin(π/4) + ln(e²)',
-        answer: '1.7071067812',
+        answer: '2.7071067812',
         explanation: 'sin(π/4) = √2/2 ≈ 0.7071067812. ln(e²) = 2. Sum = 2.7071067812. Exact form: √2/2 + 2.'
       }
     ],

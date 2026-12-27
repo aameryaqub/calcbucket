@@ -4,8 +4,8 @@ import KaTeXBlock from '@/components/ui/KaTeXBlock';
 import CalcPageShell, { calcPageMetadata } from '@/components/templates/CalcPageShell';
 
 export const metadata: Metadata = calcPageMetadata(
-  'Quadratic Formula Calculator & Parabola Analyzer',
-  'Solve ax² + bx + c = 0 with step-by-step solutions, exact radical surds, complex roots, discriminant analysis, and vertex coordinates.',
+  'Quadratic Formula Calculator with Steps',
+  'Solve ax² + bx + c = 0 with step-by-step solutions, exact radical surds, complex roots, discriminant analysis, and parabola vertex coordinates.',
   '/calculators/quadratic-formula'
 );
 

@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import CalcPageShell from '@/components/templates/CalcPageShell';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — CalcBucket',
-  description: 'CalcBucket runs entirely in your browser. No accounts, no tracking, no cookies (until ads are added). Calculations never leave your device.',
+  title: 'Client-Side Privacy Policy & Zero Tracking',
+  description: 'CalcBucket runs all math calculations locally in your browser with zero user accounts, zero tracking pixels, and zero personal data collection.',
   alternates: { canonical: 'https://calcbucket.com/privacy' },
 };
 

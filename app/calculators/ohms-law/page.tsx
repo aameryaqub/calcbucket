@@ -4,8 +4,8 @@ import KaTeXBlock from '@/components/ui/KaTeXBlock';
 import CalcPageShell, { calcPageMetadata } from '@/components/templates/CalcPageShell';
 
 export const metadata: Metadata = calcPageMetadata(
-  "Ohm's Law & Circuit Power Calculator",
-  'Calculate Voltage (V), Current (I), Resistance (R), and Power (P) using Ohm’s Law and Joule’s Law with full step-by-step derivations.',
+  "Ohm's Law & Circuit Power Calculator (V=IR)",
+  "Calculate Voltage (V), Current (I), Resistance (R), and Power (P) using Ohm's Law and Joule's Law with instant step-by-step circuit derivations.",
   '/calculators/ohms-law'
 );
 

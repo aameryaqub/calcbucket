@@ -4,8 +4,8 @@ import KaTeXBlock from '@/components/ui/KaTeXBlock';
 import CalcPageShell, { calcPageMetadata } from '@/components/templates/CalcPageShell';
 
 export const metadata: Metadata = calcPageMetadata(
-  'Stamp Duty Calculator — Progressive Property Transfer Tax',
-  'Calculate Stamp Duty Land Tax (SDLT) with band-by-band marginal breakdown, effective tax rate, and first-time buyer relief.',
+  'Stamp Duty Calculator & SDLT Tax Breakdown',
+  'Calculate Stamp Duty Land Tax (SDLT) with band-by-band marginal tax breakdown, effective tax rate, and first-time buyer or additional property rates.',
   '/calculators/stamp-duty'
 );
 

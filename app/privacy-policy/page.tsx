@@ -3,7 +3,7 @@ import CalcPageShell, { calcPageMetadata } from '@/components/templates/CalcPage
 
 export const metadata: Metadata = calcPageMetadata(
   'Student Data Privacy Policy (FERPA & COPPA)',
-  'CalcBucket runs mathematical computations locally in your browser with zero student accounts, zero personal data collection, and FERPA/COPPA-aligned client-side privacy.',
+  'CalcBucket runs math computations locally in your browser with zero student accounts, zero personal data storage, and FERPA/COPPA-aligned privacy.',
   '/privacy-policy'
 );
 

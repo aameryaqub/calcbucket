@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import CalcPageShell from '@/components/templates/CalcPageShell';
 
 export const metadata: Metadata = {
-  title: 'Accessibility Statement — CalcBucket',
-  description: 'CalcBucket targets WCAG 2.1 AA. Features: skip link, keyboard navigation, focus management, color contrast ≥ 4.5:1, semantic HTML, ARIA labels.',
+  title: 'WCAG 2.1 AA Accessibility Statement & Standards',
+  description: 'CalcBucket targets WCAG 2.1 AA with skip links, full keyboard navigation, focus management, ≥ 4.5:1 contrast, semantic HTML, and ARIA labels.',
   alternates: { canonical: 'https://calcbucket.com/accessibility' },
 };
 

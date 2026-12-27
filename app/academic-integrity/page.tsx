@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import CalcPageShell, { calcPageMetadata } from '@/components/templates/CalcPageShell';
 
 export const metadata: Metadata = calcPageMetadata(
-  'Academic Integrity Policy',
+  'Academic Integrity Policy for STEM Study',
   'How CalcBucket supports transparent STEM learning, step-by-step verification, and responsible academic use for university students and educators.',
   '/academic-integrity'
 );

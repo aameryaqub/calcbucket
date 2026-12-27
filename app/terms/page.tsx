@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import CalcPageShell from '@/components/templates/CalcPageShell';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — CalcBucket',
-  description: 'Terms of use for CalcBucket calculators. Free for personal and educational use. No warranty.',
+  title: 'Terms of Service for Free STEM Calculators',
+  description: 'Terms of service for using CalcBucket online scientific, algebra, calculus, and physics calculators for personal, academic, and STEM study.',
   alternates: { canonical: 'https://calcbucket.com/terms' },
 };
 
