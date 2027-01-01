@@ -45,7 +45,7 @@ export default function TrigPage() {
             <h3 className="font-semibold text-on-surface">Worked Example: tan 135°</h3>
             <p className="text-sm text-on-surface/80"><strong>Problem:</strong> Find tan 135°.</p>
             <ol className="list-decimal list-inside space-y-1.5 text-sm text-on-surface/75 bg-surface-container-low rounded-xl p-4">
-              <li>135° is in Quadrant II (90° < 135° < 180°)</li>
+              <li>135° is in Quadrant II (90° &lt; 135° &lt; 180°)</li>
               <li>Reference angle = 180° - 135° = 45°</li>
               <li>tan 45° = 1, but tan is negative in QII</li>
               <li>tan 135° = -1</li>

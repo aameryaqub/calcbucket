@@ -24,7 +24,7 @@ export default function ScientificNotationPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
             <div className="border border-outline-variant rounded-xl p-4 bg-surface-container-low">
               <h3 className="font-semibold text-on-surface mb-2">Standard Form</h3>
-              <p className="text-on-surface/70 font-mono">a × 10^n (1 ≤ |a| < 10)</p>
+              <p className="text-on-surface/70 font-mono">a × 10^n (1 ≤ |a| &lt; 10)</p>
               <p className="text-xs text-on-surface/60 mt-1">One non-zero digit left of decimal</p>
             </div>
             <div className="border border-outline-variant rounded-xl p-4 bg-surface-container-low">
