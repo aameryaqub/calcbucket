@@ -1,5 +1,6 @@
 # CalcBucket Hostinger (Apache / LiteSpeed) Configuration
 DirectoryIndex index.html
+DirectorySlash Off
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -9,24 +10,28 @@ DirectoryIndex index.html
   RewriteRule ^\.well-known/ - [L]
   RewriteRule (?:^|/)\. - [F,L]
 
+  # Canonicalize www to non-www HTTPS
+  RewriteCond %{HTTP_HOST} ^www\.calcbucket\.com$ [NC]
+  RewriteRule ^(.*)$ https://calcbucket.com/$1 [R=301,L]
+
   # Route /api/ai/explain to the PHP handler
   RewriteRule ^api/ai/explain/?$ /api/ai/explain.php [L,QSA]
 
-  # Redirect trailing slash on non-root, non-directory URLs to clean URL (optional SEO canonicalization)
-  RewriteCond %{REQUEST_FILENAME} !-d
+  # Strip trailing slash on non-root URLs for clean canonical URLs
   RewriteCond %{REQUEST_URI} ^(.+)/$
   RewriteRule ^ %1 [R=301,L]
 
-  # Serve existing files and directories directly
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
+  # 1. Serve existing files directly
+  RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
-  # Serve Next.js static export clean URLs (e.g., /about -> /about.html)
+  # 2. Serve Next.js static export clean URLs (e.g., /calculators -> /calculators.html)
+  #    Must run BEFORE directory check so /calculators, /guides, /physics serve 200 instead of 301/403
   RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
   RewriteRule ^ %{REQUEST_URI}.html [L]
 
-  # Serve directory index.html if present (e.g., /converters/length/index.html)
+  # 3. Serve directory index.html if present
+  RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/index.html -f
   RewriteRule ^ %{REQUEST_URI}/index.html [L]
 </IfModule>

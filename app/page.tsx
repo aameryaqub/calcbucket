@@ -4,6 +4,8 @@ import { getCalculatorContent } from '@/content';
 import ScientificCalculatorWorkbench from '@/components/calculator/ScientificCalculatorWorkbench';
 import AeoQuickSummary from '@/components/templates/AeoQuickSummary';
 import RelatedGuidesSection from '@/components/templates/RelatedGuidesSection';
+import AdSlot from '@/components/monetization/AdSlot';
+import RecommendedStudyGear from '@/components/monetization/RecommendedStudyGear';
 import KaTeXBlock from '@/components/ui/KaTeXBlock';
 import { WorkedExamplesSection, FAQsSection, RelatedCalculatorsSection } from '@/components/templates/ContentSections';
 import type { CalculatorContent } from '@/content/tier1';
@@ -81,6 +83,7 @@ export default function HomePage() {
 
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
         <ScientificCalculatorWorkbench />
+        <AdSlot variant="in-article" />
         <AeoQuickSummary
           title="Scientific Calculator"
           data={{
@@ -98,6 +101,7 @@ export default function HomePage() {
         {content?.workedExamples && content.workedExamples.length > 0 && (
           <WorkedExamplesSection examples={content.workedExamples} />
         )}
+        <RecommendedStudyGear />
         {content?.faqs && content.faqs.length > 0 && (
           <FAQsSection faqs={content.faqs} />
         )}
@@ -106,8 +110,12 @@ export default function HomePage() {
         )}
         <RelatedGuidesSection
           slugs={[
-            'degrees-vs-radians-scientific-calculator-guide',
-            'ieee-754-floating-point-vs-arbitrary-precision',
+            'quadratic-formula-discriminant-guide',
+            'ohms-law-power-wheel-explained',
+            'complex-numbers-polar-rectangular-form',
+            'matrix-determinant-inverse-step-by-step',
+            'kinematics-equations-physics-cheat-sheet',
+            'significant-figures-rounding-rules',
           ]}
         />
       </div>

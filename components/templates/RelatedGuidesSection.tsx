@@ -1,10 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
 import { BookOpen, ArrowRight } from 'lucide-react';
-import { GUIDE_ARTICLES } from '@/data/guides';
+import { ALL_GUIDE_ARTICLES } from '@/data/guides';
 
 export default function RelatedGuidesSection({ slugs }: { slugs: string[] }) {
-  const guides = GUIDE_ARTICLES.filter(g => slugs.includes(g.slug));
+  const guides = ALL_GUIDE_ARTICLES.filter(g => slugs.includes(g.slug));
   if (guides.length === 0) return null;
 
   return (

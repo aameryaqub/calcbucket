@@ -79,17 +79,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
             </Link>
             <Link
-              href="/calculators/quadratic-formula"
+              href="/quadratic"
               className={`px-3 py-1.5 rounded-lg transition-colors font-medium text-xs sm:text-sm ${
-                pathname === '/calculators/quadratic-formula' || pathname === '/quadratic' ? 'bg-primary-container text-white font-semibold' : 'text-on-surface-variant hover:text-primary hover:bg-surface-container-low'
+                pathname === '/quadratic' ? 'bg-primary-container text-white font-semibold' : 'text-on-surface-variant hover:text-primary hover:bg-surface-container-low'
               }`}
             >
               Quadratic
             </Link>
             <Link
-              href="/calculators/ohms-law"
+              href="/physics/ohms-law"
               className={`px-3 py-1.5 rounded-lg transition-colors font-medium text-xs sm:text-sm ${
-                pathname === '/calculators/ohms-law' || pathname === '/physics/ohms-law' ? 'bg-primary-container text-white font-semibold' : 'text-on-surface-variant hover:text-primary hover:bg-surface-container-low'
+                pathname === '/physics/ohms-law' ? 'bg-primary-container text-white font-semibold' : 'text-on-surface-variant hover:text-primary hover:bg-surface-container-low'
               }`}
             >
               Ohm&apos;s Law

@@ -1,15 +1,18 @@
 import type { Metadata } from 'next';
+import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Calculator } from 'lucide-react';
 import KaTeXBlock from '@/components/ui/KaTeXBlock';
+import AdSlot from '@/components/monetization/AdSlot';
+import RecommendedStudyGear from '@/components/monetization/RecommendedStudyGear';
 import { calcPageMetadata } from '@/components/templates/CalcPageShell';
-import { GUIDE_ARTICLES, getGuideBySlug } from '@/data/guides';
+import { ALL_GUIDE_ARTICLES, getGuideBySlug } from '@/data/guides';
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return GUIDE_ARTICLES.map(g => ({ slug: g.slug }));
+  return ALL_GUIDE_ARTICLES.map(g => ({ slug: g.slug }));
 }
 
 export async function generateMetadata({
@@ -144,9 +147,9 @@ export default function GuideArticlePage({ params }: { params: { slug: string } 
         </div>
 
         {/* Sections */}
-        {guide.sections.map(section => (
+        {guide.sections.map((section, idx) => (
+          <React.Fragment key={section.heading}>
           <section
-            key={section.heading}
             className="bg-white border border-outline-variant rounded-2xl p-6 shadow-card space-y-4"
           >
             <h2 className="font-headline text-xl font-bold text-primary">{section.heading}</h2>
@@ -187,7 +190,11 @@ export default function GuideArticlePage({ params }: { params: { slug: string } 
               </div>
             )}
           </section>
+          {idx === 0 && <AdSlot variant="in-article" />}
+          </React.Fragment>
         ))}
+
+        <RecommendedStudyGear />
 
         {/* FAQs */}
         <section>

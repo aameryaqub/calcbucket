@@ -3,6 +3,8 @@ import Link from 'next/link';
 import React from 'react';
 import AeoQuickSummary, { type AeoSummaryData } from '@/components/templates/AeoQuickSummary';
 import RelatedGuidesSection from '@/components/templates/RelatedGuidesSection';
+import AdSlot from '@/components/monetization/AdSlot';
+import RecommendedStudyGear from '@/components/monetization/RecommendedStudyGear';
 import { ALL_CALCULATORS } from '@/config/calculators.config';
 
 interface FAQ { q: string; a: string; }
@@ -22,6 +24,8 @@ interface CalcPageShellProps {
   relatedGuides?: string[];
   disciplineHub?: { label: string; href: string };
   jsonLd?: object;
+  showAdSlots?: boolean;
+  showAffiliate?: boolean;
 }
 
 export function calcPageMetadata(title: string, description: string, slug: string): Metadata {
@@ -59,6 +63,8 @@ export default function CalcPageShell({
   relatedGuides,
   disciplineHub,
   jsonLd,
+  showAdSlots = true,
+  showAffiliate = true,
 }: CalcPageShellProps) {
   const matchedCalc = !aeo
     ? ALL_CALCULATORS.find(
@@ -175,8 +181,10 @@ export default function CalcPageShell({
 
       <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
         {calculator}
+        {showAdSlots && <AdSlot variant="sidebar" />}
         {resolvedAeo && <AeoQuickSummary title={h1} data={resolvedAeo} />}
         {theorySection}
+        {showAffiliate && <RecommendedStudyGear />}
         {faqs && faqs.length > 0 && (
           <section>
             <h2 className="font-headline text-xl font-bold text-on-surface mb-4">Frequently Asked Questions</h2>

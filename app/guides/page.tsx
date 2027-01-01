@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { calcPageMetadata } from '@/components/templates/CalcPageShell';
-import { GUIDE_ARTICLES } from '@/data/guides';
+import { ALL_GUIDE_ARTICLES } from '@/data/guides';
 import GuidesDirectoryClient from '@/components/guides/GuidesDirectoryClient';
 
 export const metadata: Metadata = calcPageMetadata(
@@ -23,7 +23,7 @@ export default function GuidesPage() {
             name: 'CalcBucket STEM Study Guides',
             description: 'Step-by-step STEM tutorials and worked practice problems.',
             url: 'https://calcbucket.com/guides',
-            hasPart: GUIDE_ARTICLES.map(g => ({
+            hasPart: ALL_GUIDE_ARTICLES.map(g => ({
               '@type': 'Article',
               headline: g.title,
               url: `https://calcbucket.com/guides/${g.slug}`,
@@ -70,7 +70,7 @@ export default function GuidesPage() {
         </div>
       </div>
 
-      <GuidesDirectoryClient guides={GUIDE_ARTICLES} />
+      <GuidesDirectoryClient guides={ALL_GUIDE_ARTICLES} />
     </>
   );
 }

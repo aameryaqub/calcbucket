@@ -5,9 +5,15 @@ export interface SamplePoint {
   y: number | null; // null = undefined/discontinuity
 }
 
+function parseDecimalString(value: string): number {
+  const normalized = value.replace(/\s*×\s*10\^/g, 'e');
+  return Number(normalized);
+}
+
 /**
  * Samples a function expression over [xmin, xmax] with n points.
- * Returns NaN (represented as null) for undefined points to break lines at discontinuities.
+ * Returns null for undefined/error points to break lines at discontinuities.
+ * Preserves Infinity/-Infinity for division by zero returned by Decimal.js.
  */
 export function sample(
   expr: string,
@@ -26,10 +32,11 @@ export function sample(
     const exprWithX = expr.replace(/x/g, `(${x.toString()})`);
     const result = evaluateExpression(exprWithX, angleMode);
 
-    if (result.error || result.decimal === 'Error' || !isFinite(Number(result.decimal))) {
+    if (result.error || result.decimal === 'Error') {
       points.push({ x, y: null });
     } else {
-      points.push({ x, y: Number(result.decimal) });
+      const y = parseDecimalString(result.decimal);
+      points.push({ x, y: Number.isNaN(y) ? null : y });
     }
   }
   return points;
@@ -54,12 +61,19 @@ export function findRoots(
     const p1 = points[i - 1];
     const p2 = points[i];
 
-    // Sign change detected (both defined, opposite signs)
-    if (p1.y !== null && p2.y !== null && p1.y * p2.y < 0) {
+    // Sign change detected (both finite, opposite signs, not a vertical asymptote jump)
+    if (
+      p1.y !== null &&
+      p2.y !== null &&
+      Number.isFinite(p1.y) &&
+      Number.isFinite(p2.y) &&
+      p1.y * p2.y < 0
+    ) {
       const root = bisection(expr, p1.x, p2.x, angleMode);
       if (root !== null) {
-        // Avoid duplicates (within tolerance)
-        if (!roots.some(r => Math.abs(r - root) < 1e-6)) {
+        const fRoot = evalAt(expr, root, angleMode);
+        // Reject vertical asymptotes (e.g., 1/x or tan(x) at π/2) where |f(root)| does not approach 0
+        if (fRoot !== null && Math.abs(fRoot) < 1e-3 && !roots.some(r => Math.abs(r - root) < 1e-6)) {
           roots.push(root);
         }
       }
@@ -112,8 +126,9 @@ function bisection(
 function evalAt(expr: string, x: number, angleMode: AngleMode): number | null {
   const exprWithX = expr.replace(/x/g, `(${x.toString()})`);
   const result = evaluateExpression(exprWithX, angleMode);
-  if (result.error || result.decimal === 'Error' || !isFinite(Number(result.decimal))) {
+  if (result.error || result.decimal === 'Error') {
     return null;
   }
-  return Number(result.decimal);
+  const y = parseDecimalString(result.decimal);
+  return Number.isFinite(y) ? y : null;
 }

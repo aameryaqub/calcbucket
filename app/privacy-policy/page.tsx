@@ -17,6 +17,8 @@ export default function PrivacyPolicyPage() {
         { label: 'Home', href: '/' },
         { label: 'Privacy Policy' },
       ]}
+      showAdSlots={false}
+      showAffiliate={false}
       calculator={
         <div className="bg-white border border-outline-variant rounded-2xl p-6 md:p-8 shadow-card space-y-6 text-sm text-on-surface/80 leading-relaxed">
           <section className="space-y-2">
@@ -44,6 +46,13 @@ export default function PrivacyPolicyPage() {
             <h2 className="font-headline text-lg font-bold text-primary">4. Local Storage &amp; Offline PWA</h2>
             <p>
               Calculation history tapes and angle-mode preferences (DEG/RAD) are stored strictly in your browser&apos;s local storage so they remain private and available offline. You can clear them at any time.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="font-headline text-lg font-bold text-primary">5. Advertising Cookies &amp; Affiliate Disclosure</h2>
+            <p>
+              Third-party advertising partners (such as Google AdSense) may use cookies to serve relevant ads based on prior visits to this or other websites. You may opt out of personalized advertising by visiting Google Ads Settings. Some calculator pages also include clearly labeled affiliate links to physical study calculators.
             </p>
           </section>
         </div>

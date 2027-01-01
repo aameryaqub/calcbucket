@@ -6,7 +6,7 @@ import CalcPageShell, { calcPageMetadata } from '@/components/templates/CalcPage
 export const metadata: Metadata = calcPageMetadata(
   'Quadratic Formula Calculator with Steps',
   'Solve ax² + bx + c = 0 with step-by-step solutions, exact radical surds, complex roots, discriminant analysis, and parabola vertex coordinates.',
-  '/calculators/quadratic-formula'
+  '/quadratic'
 );
 
 export default function CalculatorsQuadraticFormulaPage() {
@@ -56,7 +56,7 @@ export default function CalculatorsQuadraticFormulaPage() {
       relatedGuides={['how-to-find-the-discriminant-step-by-step']}
       jsonLd={{
         name: 'Quadratic Formula Calculator',
-        url: 'https://calcbucket.com/calculators/quadratic-formula',
+        url: 'https://calcbucket.com/quadratic',
       }}
     />
   );

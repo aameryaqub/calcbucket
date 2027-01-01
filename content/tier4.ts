@@ -72,7 +72,7 @@ export const TIER4_CONTENT: Record<string, StaticPageContent> = {
     sections: [
       {
         heading: 'Mission',
-        content: 'CalcBucket exists to give students, engineers, and curious minds instant access to accurate, step-by-step calculators — no signup, no ads, no data collection. Every calculator shows the formula, the derivation, and the exact result.'
+        content: 'CalcBucket exists to give students, engineers, and curious minds instant access to accurate, step-by-step calculators — no signup, zero layout-shift experience, and strict client-side privacy. Every calculator shows the formula, the derivation, and the exact result.'
       },
       {
         heading: 'How It Works',

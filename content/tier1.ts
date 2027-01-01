@@ -34,7 +34,7 @@ export const TIER1_CONTENT: Record<string, CalculatorContent> = {
   '/': {
     slug: '/',
     metaTitle: 'Scientific Calculator — Exact CAS, Deg/Rad, Step-by-Step',
-    metaDescription: 'Free online scientific calculator with arbitrary-precision Decimal.js, exact radical forms, degree/radian modes, and full PEMDAS order. No ads, works offline.',
+    metaDescription: 'Free online scientific calculator with arbitrary-precision Decimal.js, exact radical forms, degree/radian modes, and full PEMDAS order. Zero layout-shift experience, works offline.',
     h1: 'Scientific Calculator',
     intro: 'Perform arbitrary-precision calculations with Decimal.js (32-digit precision) eliminating IEEE 754 binary floating-point artifacts like 0.1 + 0.2 = 0.30000000000000004. Switch between degree and radian modes for trigonometric functions. Access constants π and e, factorials up to 170!, and functions including sin, cos, tan, ln, log, sqrt, abs, and powers. Every result shows exact radical forms when applicable (e.g., √2/2 for sin(45°)) plus scientific notation. Enter expressions via keyboard or on-screen keypad with full PEMDAS order of operations.',
     workedExamples: [

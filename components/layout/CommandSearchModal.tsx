@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Search, X, ArrowRight } from 'lucide-react';
 import { ALL_CALCULATORS } from '@/config/calculators.config';
 import { PSEO_VARIATIONS } from '@/data/calculators-seo';
-import { GUIDE_ARTICLES } from '@/data/guides';
+import { ALL_GUIDE_ARTICLES } from '@/data/guides';
 
 interface CommandSearchModalProps {
   open: boolean;
@@ -56,7 +56,7 @@ export default function CommandSearchModal({ open, onClose }: CommandSearchModal
         category: v.category,
         description: v.metaDescription,
       })),
-      ...GUIDE_ARTICLES.map(g => ({
+      ...ALL_GUIDE_ARTICLES.map(g => ({
         id: `guide-${g.slug}`,
         name: g.title,
         slug: `/guides/${g.slug}`,

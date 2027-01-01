@@ -51,7 +51,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       'Master the quadratic discriminant Δ = b² − 4ac to predict whether any second-degree equation has two real roots, one repeated root, or two complex conjugate roots before solving.',
     targetCalculator: {
       label: 'Open Quadratic Formula Calculator',
-      href: '/calculators/quadratic-formula',
+      href: '/quadratic',
       description:
         'Compute exact radical roots, discriminant classification, and parabola vertex coordinates instantly.',
     },
@@ -117,7 +117,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
     relatedCalculators: [
-      { label: 'Quadratic Formula Calculator', href: '/calculators/quadratic-formula' },
+      { label: 'Quadratic Formula Calculator', href: '/quadratic' },
       { label: 'Discriminant Calculator', href: '/calculators/quadratic-formula/discriminant-calculator' },
       { label: 'Complex Roots Calculator', href: '/calculators/quadratic-formula/complex-roots-calculator' },
       { label: '2D Graphing Calculator', href: '/graphing' },
@@ -137,7 +137,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       "Learn how to use the Ohm's Law magic triangle to rearrange V = I × R and combine it with P = V × I, complete with 5 worked circuit problems from beginner to lab level.",
     targetCalculator: {
       label: "Open Ohm's Law & Power Calculator",
-      href: '/calculators/ohms-law',
+      href: '/physics/ohms-law',
       description:
         'Enter any two known values (V, I, R, or P) to solve the remaining circuit quantities with unit conversions.',
     },
@@ -210,7 +210,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
     relatedCalculators: [
-      { label: "Ohm's Law Calculator", href: '/calculators/ohms-law' },
+      { label: "Ohm's Law Calculator", href: '/physics/ohms-law' },
       { label: 'Voltage Calculator (V = IR)', href: '/calculators/ohms-law/voltage-calculator' },
       { label: 'Current Calculator (I = V/R)', href: '/calculators/ohms-law/current-calculator' },
       { label: 'Electrical Power Calculator', href: '/calculators/ohms-law/electrical-power-calculator' },
@@ -338,6 +338,10 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   },
 ];
 
+import { EXTENDED_GUIDE_ARTICLES } from './guides-extended';
+
+export const ALL_GUIDE_ARTICLES: GuideArticle[] = [...GUIDE_ARTICLES, ...EXTENDED_GUIDE_ARTICLES];
+
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
-  return GUIDE_ARTICLES.find(g => g.slug === slug);
+  return ALL_GUIDE_ARTICLES.find(g => g.slug === slug);
 }

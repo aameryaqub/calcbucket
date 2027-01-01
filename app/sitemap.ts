@@ -1,22 +1,24 @@
 import { MetadataRoute } from 'next';
 import { ALL_CALCULATORS } from '@/config/calculators.config';
 import { PSEO_VARIATIONS } from '@/data/calculators-seo';
-import { GUIDE_ARTICLES } from '@/data/guides';
+import { ALL_GUIDE_ARTICLES } from '@/data/guides';
+import { getAllCalculatorSlugs } from '@/config/registry';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://calcbucket.com';
 
+  // Static institutional pages
   const staticRoutes = [
     '',
     '/calculators',
-    '/calculators/quadratic-formula',
-    '/calculators/ohms-law',
     '/calculus',
     '/linear-algebra',
     '/physics',
     '/computer-systems',
     '/tutorials',
     '/guides',
+    '/guides/degrees-vs-radians',
+    '/guides/ieee-754-vs-arbitrary-precision',
     '/formulas',
     '/constants',
     '/about',
@@ -25,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/privacy-policy',
     '/academic-integrity',
     '/terms',
+    '/terms-of-service',
     '/accessibility',
   ].map(route => {
     const path = route ? (route.startsWith('/') ? route : `/${route}`) : '';
@@ -41,6 +44,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
+  // Dynamic calculator routes from registry (single source of truth)
+  const registrySlugs = getAllCalculatorSlugs();
+  const calculatorRoutes = registrySlugs.map(slug => {
+    const cleanUrl = slug === '' ? baseUrl : `${baseUrl}/${slug}`;
+    // Find tier from ALL_CALCULATORS for priority
+    const calc = ALL_CALCULATORS.find(c => c.slug === `/${slug}` || c.slug === slug);
+    const priority = calc?.tier === 1 ? 0.9 : calc?.tier === 2 ? 0.7 : 0.6;
+    return {
+      url: cleanUrl,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority,
+    };
+  });
+
+  // pSEO variation routes
   const variationRoutes = PSEO_VARIATIONS.map(v => ({
     url: `${baseUrl}${v.slug}`,
     lastModified: new Date(),
@@ -48,48 +67,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: v.priority,
   }));
 
-  const guideRoutes = GUIDE_ARTICLES.map(g => ({
+  // Guide routes
+  const guideRoutes = ALL_GUIDE_ARTICLES.map(g => ({
     url: `${baseUrl}/guides/${g.slug}`,
     lastModified: new Date(g.updatedAt),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));
 
-  const calculatorRoutes = ALL_CALCULATORS.map(calc => {
-    const slug = calc.slug.startsWith('/') ? calc.slug : `/${calc.slug}`;
-    const cleanUrl = slug === '/' ? baseUrl : `${baseUrl}${slug}`;
-    return {
-      url: cleanUrl,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: calc.tier === 1 ? 0.9 : calc.tier === 2 ? 0.7 : 0.6,
-    };
-  });
+  // Converter sub-routes (dynamic routes)
+  const converterCategories = ['length', 'area', 'volume', 'mass', 'temperature', 'speed'];
+  const converterRoutes = converterCategories.map(cat => ({
+    url: `${baseUrl}/converters/${cat}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
 
   // Deduplicate strictly by absolute canonical url
   const urlMap = new Map<string, MetadataRoute.Sitemap[number]>();
 
-  [...staticRoutes, ...calculatorRoutes, ...variationRoutes, ...guideRoutes].forEach(entry => {
-    const existing = urlMap.get(entry.url);
-    if (!existing || (entry.priority ?? 0) > (existing.priority ?? 0)) {
-      urlMap.set(entry.url, entry);
-    }
-  });
-
-  // Add converter sub-routes explicitly (they use dynamic routes)
-  const converterCategories = ['length', 'area', 'volume', 'mass', 'temperature', 'speed'];
-  const converterRoutes = converterCategories.map(cat => {
-    const slug = `/converters/${cat}`;
-    const cleanUrl = `${baseUrl}${slug}`;
-    return {
-      url: cleanUrl,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    };
-  });
-
-  converterRoutes.forEach(entry => {
+  [...staticRoutes, ...calculatorRoutes, ...variationRoutes, ...guideRoutes, ...converterRoutes].forEach(entry => {
     const existing = urlMap.get(entry.url);
     if (!existing || (entry.priority ?? 0) > (existing.priority ?? 0)) {
       urlMap.set(entry.url, entry);

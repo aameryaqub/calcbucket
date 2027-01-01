@@ -4,9 +4,9 @@ import KaTeXBlock from '@/components/ui/KaTeXBlock';
 import CalcPageShell, { calcPageMetadata } from '@/components/templates/CalcPageShell';
 
 export const metadata: Metadata = calcPageMetadata(
-  "Ohm's Law & Circuit Power Calculator (V=IR)",
-  "Calculate Voltage (V), Current (I), Resistance (R), and Power (P) using Ohm's Law and Joule's Law with instant step-by-step circuit derivations.",
-  '/calculators/ohms-law'
+  'Ohm's Law & Circuit Power Calculator (V=IR)',
+  'Calculate Voltage (V), Current (I), Resistance (R), and Power (P) using Ohm's Law and Joule's Law with instant step-by-step circuit derivations.',
+  '/physics/ohms-law'
 );
 
 export default function CalculatorsOhmsLawPage() {
@@ -53,7 +53,7 @@ export default function CalculatorsOhmsLawPage() {
       relatedGuides={['ohms-law-triangle-and-practice-problems']}
       jsonLd={{
         name: "Ohm's Law & Circuit Power Calculator",
-        url: 'https://calcbucket.com/calculators/ohms-law',
+        url: 'https://calcbucket.com/physics/ohms-law',
       }}
     />
   );

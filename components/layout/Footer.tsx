@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck, CheckCircle2, Lock } from 'lucide-react';
+import { MONETIZATION_CONFIG } from '@/config/monetization';
 
 export const Footer: React.FC = () => {
   return (
@@ -16,7 +17,7 @@ export const Footer: React.FC = () => {
               <span className="text-base font-headline font-bold text-primary">CalcBucket</span>
             </div>
             <p className="text-xs leading-relaxed text-on-surface-variant">
-              Free, precision online STEM calculation engine built for university students, educators, and engineers. Zero advertising layout shifts, instantaneous step-by-step mathematical proofs, and 100% client-side privacy.
+              Free, precision online STEM calculation engine built for university students, educators, and engineers. Zero layout-shift experience, instantaneous step-by-step mathematical proofs, and 100% client-side privacy.
             </p>
             <div className="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/60 bg-surface-container-low px-2.5 py-1 text-[11px] font-semibold text-primary">
               <ShieldCheck className="w-3.5 h-3.5 text-secondary" />
@@ -36,12 +37,12 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/calculators/quadratic-formula" className="hover:text-secondary transition-colors">
+                <Link href="/quadratic" className="hover:text-secondary transition-colors">
                   Quadratic Formula Analyzer
                 </Link>
               </li>
               <li>
-                <Link href="/calculators/ohms-law" className="hover:text-secondary transition-colors">
+                <Link href="/physics/ohms-law" className="hover:text-secondary transition-colors">
                   Ohm&apos;s Law &amp; Circuit Power
                 </Link>
               </li>
@@ -118,14 +119,24 @@ export const Footer: React.FC = () => {
                   About CalcBucket
                 </Link>
               </li>
+              <li>
+                <Link href="/contact" className="hover:text-secondary transition-colors">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms-of-service" className="hover:text-secondary transition-colors">
+                  Terms of Service
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom Compliance Bar */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between border-t border-outline-variant/40 pt-4 text-[11px] text-on-surface-variant">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between border-t border-outline-variant/40 pt-4 text-[11px] text-on-surface-variant gap-2">
           <p>© {new Date().getFullYear()} CalcBucket.com. Engineered for higher education. Zero telemetry required.</p>
-          <div className="flex items-center gap-3 mt-2 sm:mt-0 font-mono text-[10px]">
+          <div className="flex items-center gap-3 mt-1 sm:mt-0 font-mono text-[10px]">
             <span className="flex items-center gap-1">
               <CheckCircle2 className="w-3 h-3 text-emerald-500" />
               Arbitrary Precision Engine
@@ -137,6 +148,9 @@ export const Footer: React.FC = () => {
             </span>
           </div>
         </div>
+        <p className="mt-3 text-center sm:text-left text-[10px] text-on-surface-variant/80 leading-relaxed">
+          {MONETIZATION_CONFIG.affiliateDisclosure}
+        </p>
       </div>
     </footer>
   );

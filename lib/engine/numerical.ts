@@ -60,7 +60,7 @@ export function evaluateExpression(expr: string, angleMode: AngleMode = 'DEG'): 
       .replace(/÷/g, '/')
       .replace(/−/g, '-')
       .replace(/π/g, `(${Decimal.acos(-1).toString()})`)
-      .replace(/e(?![a-zA-Z0-9])/g, `(${new Decimal(Math.E).toString()})`);
+      .replace(/(?<![0-9a-zA-Z_.])e(?![a-zA-Z0-9])/g, `(${new Decimal(Math.E).toString()})`);
 
     // Check parenthesis balancing
     let openCount = 0;
@@ -93,7 +93,12 @@ export function evaluateExpression(expr: string, angleMode: AngleMode = 'DEG'): 
           if (mod === 90) throw new Error('Undefined: tan(90°) asymptote');
           return new Decimal(Math.tan(degToRad(new Decimal(x)).toNumber()));
         }
-        return new Decimal(Math.tan(new Decimal(x).toNumber()));
+        const rad = new Decimal(x).toNumber();
+        const mod = Math.abs(rad % Math.PI);
+        if (Math.abs(mod - Math.PI / 2) < 1e-10) {
+          throw new Error('Undefined: tan(π/2) asymptote');
+        }
+        return new Decimal(Math.tan(rad));
       };
       const ln = (x) => {
         if (new Decimal(x).isNegative() || new Decimal(x).isZero()) throw new Error('Domain error: ln(x) for x <= 0');

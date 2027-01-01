@@ -5,6 +5,7 @@ import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import MobileTabBar from '@/components/layout/MobileTabBar';
+import AdSlot from '@/components/monetization/AdSlot';
 const manrope = Manrope({
   subsets: ['latin'],
   variable: '--font-manrope',
@@ -60,6 +61,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 )}
 
         <Navbar />
+        <div className="bg-surface-container-lowest border-b border-outline-variant/20 py-2 px-4">
+          <AdSlot variant="leaderboard" />
+        </div>
         <main id="main-content" className="min-h-screen pb-16 md:pb-0">
           {children}
         </main>
