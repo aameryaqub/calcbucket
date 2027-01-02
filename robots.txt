@@ -1,0 +1,20 @@
+User-Agent: *
+Allow: /
+
+User-Agent: GPTBot
+Allow: /
+
+User-Agent: Google-Extended
+Allow: /
+
+User-Agent: OAI-SearchBot
+Allow: /
+
+User-Agent: PerplexityBot
+Allow: /
+
+User-Agent: Bingbot
+Allow: /
+
+Host: https://calcbucket.com
+Sitemap: https://calcbucket.com/sitemap.xml
