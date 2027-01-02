@@ -1,8 +1,7 @@
 import { MetadataRoute } from 'next';
-import { ALL_CALCULATORS } from '@/config/calculators.config';
 import { PSEO_VARIATIONS } from '@/data/calculators-seo';
 import { ALL_GUIDE_ARTICLES } from '@/data/guides';
-import { getAllCalculatorSlugs } from '@/config/registry';
+import { getAllCalculatorSlugs, getCalculatorRegistry } from '@/config/registry';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://calcbucket.com';
@@ -47,9 +46,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic calculator routes from registry (single source of truth)
   const registrySlugs = getAllCalculatorSlugs();
   const calculatorRoutes = registrySlugs.map(slug => {
-    const cleanUrl = slug === '' ? baseUrl : `${baseUrl}/${slug}`;
-    // Find tier from ALL_CALCULATORS for priority
-    const calc = ALL_CALCULATORS.find(c => c.slug === `/${slug}` || c.slug === slug);
+    const registryEntry = getCalculatorRegistry(slug);
+    const route = registryEntry?.metadata?.slug || `/${slug}`;
+    const cleanRoute = route === '/' ? '' : route;
+    const cleanUrl = cleanRoute ? `${baseUrl}${cleanRoute}` : baseUrl;
+    const calc = registryEntry?.metadata;
     const priority = calc?.tier === 1 ? 0.9 : calc?.tier === 2 ? 0.7 : 0.6;
     return {
       url: cleanUrl,

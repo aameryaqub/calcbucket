@@ -92,7 +92,10 @@ const EXPECTED_ROUTES = [
   '/guides/ohms-law-triangle-and-practice-problems',
   '/guides/degrees-vs-radians-scientific-calculator-guide',
   '/guides/ieee-754-floating-point-vs-arbitrary-precision',
+  '/terms-of-service',
 ];
+
+let ROUTES_TO_AUDIT = [...EXPECTED_ROUTES];
 
 // Helper Functions
 function readFileSafely(filePath) {
@@ -256,6 +259,14 @@ let sitemapUrls = new Set();
 if (sitemapXml) {
   const matches = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)];
   matches.forEach(m => sitemapUrls.add(m[1].trim()));
+  for (const url of sitemapUrls) {
+    try {
+      const route = new URL(url).pathname.replace(/\/$/, '') || '/';
+      if (!ROUTES_TO_AUDIT.includes(route)) {
+        ROUTES_TO_AUDIT.push(route);
+      }
+    } catch {}
+  }
   console.log(`✅ Sitemap: PASS (${sitemapUrls.size} URLs indexed in sitemap.xml)`);
   sitemapPass = true;
 } else {
@@ -263,14 +274,15 @@ if (sitemapXml) {
   totalFailures++;
 }
 
-console.log('\n--- Route Auditing (43 Routes) ---\n');
+console.log(`\n--- Route Auditing (${ROUTES_TO_AUDIT.length} Routes) ---\n`);
 
 const allTitles = new Map();
 const allDescriptions = new Map();
 const checkedLinks = new Set();
 let brokenLinkCount = 0;
+const VALID_INTERNAL_ROUTES = new Set(ROUTES_TO_AUDIT);
 
-for (const route of EXPECTED_ROUTES) {
+for (const route of ROUTES_TO_AUDIT) {
   const check = {
     route,
     exists: false,
@@ -380,7 +392,7 @@ for (const route of EXPECTED_ROUTES) {
 
     if (!checkedLinks.has(linkKey)) {
       checkedLinks.add(linkKey);
-      if (!EXPECTED_ROUTES.includes(norm)) {
+      if (!VALID_INTERNAL_ROUTES.has(norm)) {
         console.warn(`⚠️ Broken internal link found: ${route} -> ${link} (resolved: ${norm})`);
         brokenLinkCount++;
       }
